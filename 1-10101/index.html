@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지식의 구조와 핵심 아이디어 & 수행과제 및 루브릭 설계</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden; /* Prevent scrolling during presentation */
+        }
+        
+        .slide-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            padding: 4rem;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        .slide.prev {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+
+        .slide.next {
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        .concept-badge {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1e40af;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            margin: 0 0.25rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #374151;
+        }
+
+        .nav-btn:hover {
+            background-color: white;
+            color: #2563eb;
+        }
+
+        .prev-btn { left: 2rem; }
+        .next-btn { right: 2rem; }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 50;
+        }
+
+        .progress-dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+            background-color: #d1d5db;
+            transition: background-color 0.3s;
+        }
+
+        .progress-dot.active {
+            background-color: #3b82f6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide-0">
+            <div class="text-center">
+                <span class="text-blue-600 font-bold tracking-wider uppercase text-sm mb-4 block">AI·디지털 기반 교수학습 설계</span>
+                <h1 class="text-5xl font-extrabold text-gray-900 mb-6 leading-tight">지식의 구조와 <br> <span class="text-blue-600">핵심 아이디어</span>의 탄생</h1>
+                <p class="text-2xl text-gray-600">사실에서 개념으로, 개념에서 원리로</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: 1단계 사실 -->
+        <div class="slide" id="slide-1">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4 inline-block">1단계: 사실 (Fact)</h2>
+            <div class="bg-gray-50 p-8 rounded-xl border border-gray-200">
+                <p class="text-3xl text-gray-800 leading-relaxed mb-6">
+                    "올해 여름, 유례없는 폭염과 폭우로 배추 수확량이 반토막이 나면서 배추 1포기 가격이 1만 원을 돌파했다."
+                </p>
+                <ul class="text-xl text-gray-600 space-y-3 list-disc list-inside">
+                    <li>특정 시기, 특정 장소에 묶여 있는 <b>단편적인 정보</b>입니다.</li>
+                    <li><span class="text-red-500 font-bold">한계:</span> 내년에 사과 가격이 오를 때 이 지식을 그대로 쓸 수 없습니다. <b>(전이 불가)</b></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: 2단계 개념 -->
+        <div class="slide" id="slide-2">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4 inline-block">2단계: 개념 (Concept)</h2>
+            <p class="text-2xl text-gray-700 mb-8">구체적 사실들 속에서 공통된 속성을 뽑아내어 이름을 붙입니다. (범주화의 시작)</p>
+            
+            <div class="grid grid-cols-2 gap-6">
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 flex items-center shadow-sm">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-6">수요</div>
+                    <p class="text-xl text-gray-700">재화를 사고자 하는 욕구</p>
+                </div>
+                <div class="bg-green-50 p-6 rounded-xl border border-green-100 flex items-center shadow-sm">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-6">공급</div>
+                    <p class="text-xl text-gray-700">재화를 생산하여 팔고자 하는 욕구</p>
+                </div>
+                <div class="bg-purple-50 p-6 rounded-xl border border-purple-100 flex items-center shadow-sm">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-6">희소성</div>
+                    <p class="text-xl text-gray-700">원하는 것에 비해 자원이 부족한 상태</p>
+                </div>
+                <div class="bg-orange-50 p-6 rounded-xl border border-orange-100 flex items-center shadow-sm">
+                    <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-6">가격</div>
+                    <p class="text-xl text-gray-700">시장에서 결정된 재화의 가치</p>
+                </div>
+            </div>
+            <p class="mt-8 text-xl text-blue-600 font-bold text-center">💡 개념을 알면 낯선 현상을 '분류'할 수 있게 됩니다. (기초적 전이)</p>
+        </div>
+
+        <!-- Slide 4: 3단계 원리 (핵심 아이디어) -->
+        <div class="slide" id="slide-3">
+            <h2 class="text-4xl font-bold text-gray-900 mb-6 border-b-4 border-blue-500 pb-4 inline-block">3단계: 원리 (핵심 아이디어)</h2>
+            <p class="text-2xl text-gray-700 mb-8">개별 <span class="font-bold text-blue-600">개념들이 결합</span>하여 보편적인 진리를 담은 <span class="font-bold text-blue-600">문장(원리)</span>으로 탄생합니다.</p>
+            
+            <div class="bg-white p-8 rounded-xl border-2 border-blue-200 shadow-lg text-center">
+                <p class="text-3xl text-gray-800 leading-loose">
+                    "시장에서 재화에 대한 <span class="concept-badge">수요(개념)</span>가 증가하거나 <span class="concept-badge">공급(개념)</span>이 감소하여 자원의 <span class="concept-badge">희소성(개념)</span>이 커지면, 그 재화의 <span class="concept-badge">가격(개념)</span>은 상승한다."
+                </p>
+            </div>
+            
+            <div class="mt-10 bg-gray-50 p-6 rounded-lg">
+                <p class="text-xl text-gray-800">
+                    단순한 단어(개념)들이 모여 세상을 분석하는 <b>강력한 렌즈(원리)</b>가 되었습니다. <br>
+                    이 문장이 바로 우리가 수업 설계에서 도달해야 할 <b>'핵심 아이디어'</b>입니다.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 5: 일상으로의 전이 -->
+        <div class="slide" id="slide-4">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4 inline-block">핵심 아이디어를 통한 일상으로의 전이</h2>
+            
+            <div class="flex gap-8 items-center h-full pb-10">
+                <div class="flex-1 bg-yellow-50 p-8 rounded-xl border border-yellow-200 h-full">
+                    <h3 class="text-2xl font-bold text-yellow-800 mb-4">낯선 상황 (황금연휴 여행)</h3>
+                    <p class="text-xl text-gray-700 leading-relaxed mb-6">
+                        5월 첫째 주 황금연휴, 대만 타이베이로 가는 항공권과 숙박비가 평소의 2~3배로 훌쩍 뛰어올랐다.
+                    </p>
+                    <div class="p-4 bg-white rounded-lg border border-gray-200">
+                        <span class="text-sm font-bold text-gray-500 block mb-2">단순 '사실'만 외운 학생:</span>
+                        <p class="text-lg text-gray-800">"와, 비행기 값 진짜 비싸네. 짜증 난다." (분석 불가)</p>
+                    </div>
+                </div>
+
+                <div class="flex-1 bg-blue-50 p-8 rounded-xl border border-blue-200 h-full relative">
+                    <div class="absolute -left-6 top-1/2 transform -translate-y-1/2 bg-blue-500 text-white rounded-full p-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-blue-800 mb-4">핵심 아이디어 작동 (전이)</h3>
+                    <p class="text-xl text-gray-700 leading-relaxed italic">
+                        "연휴라 여행 가려는 사람(<span class="concept-badge bg-blue-200">수요</span>)은 폭발적으로 늘었는데, 비행기 좌석이나 호텔 객실(<span class="concept-badge bg-green-200">공급</span>)은 한정되어 있잖아? 당연히 <span class="concept-badge bg-purple-200">희소성</span>이 커질 수밖에 없고, 그래서 <span class="concept-badge bg-orange-200">가격</span>이 급등하는 거구나!"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: 수행과제 도입 -->
+        <div class="slide" id="slide-5">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4 inline-block">이해를 증명하는 무대, 수행과제</h2>
+            <p class="text-2xl text-gray-700 mb-8 leading-relaxed">학생이 원리(렌즈)를 제대로 장착했는지 어떻게 확인할까요? <br>그것을 확인하기 위해 학생을 세우는 무대가 바로 <b>'수행과제'</b>입니다.</p>
+            
+            <div class="bg-orange-50 p-8 rounded-xl border border-orange-200 shadow-sm mt-8">
+                <h3 class="text-2xl font-bold text-orange-800 mb-4">💡 내 설계안 자가 진단</h3>
+                <p class="text-2xl text-gray-800 font-bold mb-4">"핵심 아이디어를 모르는 학생도 인터넷을 검색해서 이 과제를 해낼 수 있는가?"</p>
+                <p class="text-xl text-red-600 font-bold mt-4">→ 만약 '예'라면, 그것은 수행과제가 아니라 단순한 '활동'입니다.</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: 수행과제 3요소 -->
+        <div class="slide" id="slide-6">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4 inline-block">좋은 수행과제의 3요소 (GRASPS)</h2>
+            <p class="text-2xl text-gray-700 mb-8">진짜 수행과제가 되려면 다음 세 가지가 반드시 포함되어야 합니다.</p>
+            
+            <div class="space-y-6">
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 flex items-start shadow-sm">
+                    <div class="w-14 h-14 bg-blue-500 rounded-full flex shrink-0 items-center justify-center text-white font-bold text-2xl mr-6">1</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">새로운 맥락 (상황/역할)</h3>
+                        <p class="text-xl text-gray-600">수업에서 배운 교과서 속 배추밭이 아닌, 학생이 처음 보는 낯선 현상을 제시합니다.</p>
+                    </div>
+                </div>
+                <div class="bg-green-50 p-6 rounded-xl border border-green-100 flex items-start shadow-sm">
+                    <div class="w-14 h-14 bg-green-500 rounded-full flex shrink-0 items-center justify-center text-white font-bold text-2xl mr-6">2</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">적용·분석·설명 구조</h3>
+                        <p class="text-xl text-gray-600">단순한 조사가 아니라, 배운 '원리'를 사용하여 현상을 논리적으로 설명하게 합니다.</p>
+                    </div>
+                </div>
+                <div class="bg-purple-50 p-6 rounded-xl border border-purple-100 flex items-start shadow-sm">
+                    <div class="w-14 h-14 bg-purple-500 rounded-full flex shrink-0 items-center justify-center text-white font-bold text-2xl mr-6">3</div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">가시적 산출물</h3>
+                        <p class="text-xl text-gray-600">학생의 사고 과정과 이해의 증거가 명확하게 드러나는 결과물(제안서 등)을 요구합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: 단순 활동 VS 수행과제 -->
+        <div class="slide" id="slide-7">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4 inline-block">단순 활동 VS 진짜 수행과제</h2>
+            
+            <div class="grid grid-cols-2 gap-8 h-[calc(100%-8rem)]">
+                <div class="bg-white p-8 rounded-xl border-t-8 border-red-500 shadow-md flex flex-col">
+                    <h3 class="text-2xl font-bold text-red-600 mb-6">❌ 단순 활동 (나쁜 예)</h3>
+                    <p class="text-2xl text-gray-800 font-bold mb-6 bg-red-50 p-4 rounded-lg">
+                        "최근 가격이 폭등한 채소 기사를 스크랩해서 발표하기"
+                    </p>
+                    <p class="text-xl text-gray-600 mt-auto leading-relaxed">
+                        <b>이유:</b> 포털 사이트 뉴스만 요약하면 되므로, 수요/공급 원리를 몰라도 쉽게 완성할 수 있습니다. <br>(이해의 전이 확인 불가)
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-xl border-t-8 border-green-500 shadow-md flex flex-col">
+                    <h3 class="text-2xl font-bold text-green-600 mb-6">⭕ 진짜 수행과제 (좋은 예)</h3>
+                    <p class="text-2xl text-gray-800 font-bold mb-6 bg-green-50 p-4 rounded-lg">
+                        "폭우로 인한 택시 요금 3배 폭등 사태를 데이터 분석가의 입장에서 '희소성 원리'로 분석하고, 상생 제안서 작성하기"
+                    </p>
+                    <p class="text-xl text-gray-600 mt-auto leading-relaxed">
+                        <b>이유:</b> 완전히 새로운 낯선 맥락이며, 핵심 원리를 대입하지 않고서는 문제의 본질을 분석할 수 없습니다. <br>(완벽한 전이 확인)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: 가시적 산출물 구현법 -->
+        <div class="slide" id="slide-8">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4 inline-block">가시적 산출물, 어떻게 구현할까요?</h2>
+            <p class="text-2xl text-gray-700 mb-10">기술적 부담을 낮추고 <span class="font-bold text-blue-600">원리 적용과 해석</span>에만 집중하도록 설계합니다.</p>
+            
+            <div class="grid grid-cols-3 gap-6">
+                <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm text-center flex flex-col items-center">
+                    <div class="text-6xl mb-6">📊</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">1. 분석 도구 제공</h3>
+                    <p class="text-lg text-gray-600 leading-relaxed">코딩 요구 없이, 교사가 미리 세팅해 둔 구글 시트나 에듀테크 대시보드 환경을 제공합니다.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm text-center flex flex-col items-center">
+                    <div class="text-6xl mb-6">👀</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">2. 시각적 변화 확인</h3>
+                    <p class="text-lg text-gray-600 leading-relaxed">학생은 변수(예: 강우량, 택시 호출 수)를 직접 입력하며 실시간으로 변화하는 그래프를 확인합니다.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm text-center flex flex-col items-center">
+                    <div class="text-6xl mb-6">📝</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">3. 논리적 해석</h3>
+                    <p class="text-lg text-gray-600 leading-relaxed">변화하는 데이터를 캡처하고, 그 이면의 '핵심 원리'를 자신의 글로 해석하여 제안서를 완성합니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: 루브릭의 본질 (NEW) -->
+        <div class="slide" id="slide-9">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4 inline-block">루브릭, 단순한 채점표가 아닙니다</h2>
+            <p class="text-2xl text-gray-700 mb-10">과정 중심 평가에서 루브릭은 <b>학생을 위한 학습 안내도</b>여야 합니다.</p>
+
+            <div class="grid grid-cols-2 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl border border-gray-200">
+                    <h3 class="text-2xl font-bold text-gray-500 mb-4 text-center">과거: 채점표 관점</h3>
+                    <ul class="text-xl text-gray-600 space-y-4">
+                        <li>사용자: 주로 교사</li>
+                        <li>시점: 과제 제출 후 (성적 산출용)</li>
+                        <li>언어: <span class="text-red-500 font-bold">"학생이 ~했다"</span></li>
+                    </ul>
+                </div>
+                <div class="bg-blue-50 p-8 rounded-xl border border-blue-200 shadow-md transform scale-105">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4 text-center">현재: 학습 안내도 관점 🎯</h3>
+                    <ul class="text-xl text-gray-800 space-y-4">
+                        <li>사용자: <b>학생</b> + 교사</li>
+                        <li>시점: 과제 수행 전·중·후 (자가 점검용)</li>
+                        <li>언어: <span class="text-blue-600 font-bold bg-blue-100 px-2 py-1 rounded">"나는 ~했다" (학생 관점)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: 루브릭 3차원 평가 (NEW) -->
+        <div class="slide" id="slide-10">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4 inline-block">다면적 평가를 위한 루브릭의 3차원</h2>
+            <p class="text-2xl text-gray-700 mb-8">단순히 지식을 맞혔는지가 아니라, 다음 세 가지 차원으로 나누어 평가합니다.</p>
+
+            <div class="space-y-4">
+                <div class="bg-white p-6 rounded-xl border-l-8 border-blue-500 shadow-sm flex items-center">
+                    <div class="w-1/4 text-2xl font-bold text-blue-800 text-center">인지적 차원</div>
+                    <div class="w-3/4 pl-6 text-xl text-gray-700 border-l border-gray-200">
+                        <b>"핵심 아이디어를 얼마나 깊고 정확하게 이해했는가?"</b><br>
+                        (예: 배운 원리를 처음 보는 새로운 사례에 적용했는가)
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border-l-8 border-green-500 shadow-sm flex items-center">
+                    <div class="w-1/4 text-2xl font-bold text-green-800 text-center">과정적 차원</div>
+                    <div class="w-3/4 pl-6 text-xl text-gray-700 border-l border-gray-200">
+                        <b>"사고의 흔적과 근거가 타당한가?"</b><br>
+                        (예: 주장을 뒷받침하기 위해 구체적인 데이터를 근거로 활용했는가)
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border-l-8 border-purple-500 shadow-sm flex items-center">
+                    <div class="w-1/4 text-2xl font-bold text-purple-800 text-center">표현·소통 차원</div>
+                    <div class="w-3/4 pl-6 text-xl text-gray-700 border-l border-gray-200">
+                        <b>"청중을 고려하여 명료하게 조직했는가?"</b><br>
+                        (예: 읽는 독자의 입장을 배려한 언어로 쉽게 작성했는가)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: 루브릭 우수 수준 실전 예시 (NEW) -->
+        <div class="slide" id="slide-11">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4 inline-block">[실전 예시] 상생 제안서 루브릭 ('우수' 수준)</h2>
+            <p class="text-2xl text-gray-700 mb-8">학생이 <b>스스로 읽고 행동할 수 있도록</b> 구체적인 학생 언어로 작성합니다.</p>
+
+            <div class="bg-blue-50 p-8 rounded-xl border border-blue-200 shadow-inner space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-2">🧠 인지적 차원 (우수)</h3>
+                    <p class="text-2xl text-gray-800 bg-white p-4 rounded-lg border border-gray-100">
+                        "<b>나는</b> 폭우 시 택시 요금 폭등 현상을 '수요, 공급, 희소성' 개념을 <b>모두 연결하여</b> 현상의 원리로 정확히 설명했다."
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-green-800 mb-2">⚙️ 과정적 차원 (우수)</h3>
+                    <p class="text-2xl text-gray-800 bg-white p-4 rounded-lg border border-gray-100">
+                        "<b>나는</b> 대시보드에서 확인한 <b>구체적인 수치 데이터</b>를 직접 인용하여, 나의 상생 정책 제안을 <b>논리적으로 뒷받침</b>했다."
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-purple-800 mb-2">🗣️ 표현·소통 차원 (우수)</h3>
+                    <p class="text-2xl text-gray-800 bg-white p-4 rounded-lg border border-gray-100">
+                        "<b>나는</b> 제안서를 읽을 경영진(수익성)과 시민(부담감) <b>양측의 입장을 모두 배려하는 언어</b>를 사용하여 명료하게 작성했다."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: 역방향 점검 팁 (NEW) -->
+        <div class="slide" id="slide-12">
+            <h2 class="text-4xl font-bold text-gray-900 mb-8 border-b-4 border-blue-500 pb-4 inline-block">루브릭 설계의 결정적 팁 💡</h2>
+            
+            <div class="bg-orange-50 p-8 rounded-xl border border-orange-200 text-center mb-8 shadow-sm">
+                <h3 class="text-3xl font-bold text-orange-800">"루브릭의 '우수' 수준을 가장 먼저 쓰세요!"</h3>
+            </div>
+
+            <p class="text-2xl text-gray-700 mb-6 font-bold">🎯 역방향 점검 공식</p>
+            <div class="flex items-center justify-center space-x-4 text-xl">
+                <div class="bg-white p-6 rounded-xl border-2 border-blue-300 shadow-md text-center flex-1">
+                    루브릭의 <br><b class="text-blue-600 text-2xl">우수 수준</b> 달성
+                </div>
+                <div class="text-3xl text-gray-400 font-bold">=</div>
+                <div class="bg-white p-6 rounded-xl border-2 border-green-300 shadow-md text-center flex-1">
+                    학생의 <br><b class="text-green-600 text-2xl">수행과제</b> 완수
+                </div>
+                <div class="text-3xl text-gray-400 font-bold">=</div>
+                <div class="bg-white p-6 rounded-xl border-2 border-purple-300 shadow-md text-center flex-1">
+                    수업의 <br><b class="text-purple-600 text-2xl">핵심 아이디어</b> 이해
+                </div>
+            </div>
+            
+            <p class="mt-8 text-xl text-gray-600 text-center bg-gray-100 p-4 rounded-lg">
+                학생이 "우수" 수준의 글만 읽고도 <b>"아, 내가 이 원리로 분석해서 제안서를 써야 하는구나!"</b>라고 <br>
+                역으로 과제를 추론할 수 있다면, 완벽하게 설계된 루브릭입니다.
+            </p>
+        </div>
+
+        <!-- Slide 14: Conclusion (Moved to End) -->
+        <div class="slide" id="slide-13">
+            <div class="text-center">
+                <div class="mb-8 inline-block p-4 bg-blue-100 rounded-full text-blue-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.82 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.496 1.509 1.333 1.509 2.316V18" />
+                    </svg>
+                </div>
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-6 leading-tight">핵심 아이디어는 <br>세상을 읽는 <span class="text-blue-600">'알고리즘'</span>입니다.</h2>
+                <p class="text-2xl text-gray-600 mt-6 leading-relaxed">
+                    단편적 사실을 외우게 하지 말고,<br>
+                    어떤 낯선 현상에서도 꺼내 쓸 수 있는 <b>원리를 쥐여주고 증명하게 하세요.</b>
+                </p>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <button class="nav-btn prev-btn" id="prevBtn" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="nav-btn next-btn" id="nextBtn" onclick="changeSlide(1)">&#10095;</button>
+
+        <!-- Progress Dots -->
+        <div class="progress-bar" id="progressBar"></div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progressBar');
+
+        // Initialize progress dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('progress-dot');
+            if (i === 0) dot.classList.add('active');
+            progressBar.appendChild(dot);
+        }
+
+        const dots = document.querySelectorAll('.progress-dot');
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active', 'prev', 'next');
+            dots[currentSlide].classList.remove('active');
+
+            if (direction === 1) {
+                slides[currentSlide].classList.add('prev');
+            } else {
+                slides[currentSlide].classList.add('next');
+            }
+
+            currentSlide += direction;
+
+            // Clamp
+            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+            if (currentSlide < 0) currentSlide = 0;
+
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev', 'next');
+                if (index < currentSlide) slide.classList.add('prev');
+                if (index > currentSlide) slide.classList.add('next');
+            });
+
+            slides[currentSlide].classList.add('active');
+            slides[currentSlide].classList.remove('prev', 'next');
+            dots[currentSlide].classList.add('active');
+            
+            updateButtons();
+        }
+
+        function updateButtons() {
+            document.getElementById('prevBtn').style.display = currentSlide === 0 ? 'none' : 'flex';
+            document.getElementById('nextBtn').style.display = currentSlide === totalSlides - 1 ? 'none' : 'flex';
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSlide < totalSlides - 1) changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) changeSlide(-1);
+            }
+        });
+
+        // Mouse wheel navigation
+        let isWheelLocked = false;
+
+        document.addEventListener('wheel', (e) => {
+            // Allow browser zoom with Ctrl + wheel
+            if (e.ctrlKey) return;
+
+            e.preventDefault();
+
+            // Ignore tiny trackpad movements and repeated wheel events
+            if (isWheelLocked || Math.abs(e.deltaY) < 10) return;
+
+            let moved = false;
+
+            if (e.deltaY > 0 && currentSlide < totalSlides - 1) {
+                changeSlide(1);
+                moved = true;
+            } else if (e.deltaY < 0 && currentSlide > 0) {
+                changeSlide(-1);
+                moved = true;
+            }
+
+            if (moved) {
+                isWheelLocked = true;
+                setTimeout(() => {
+                    isWheelLocked = false;
+                }, 600);
+            }
+        }, { passive: false });
+
+        // Initialize button visibility
+        updateButtons();
+    </script>
+</body>
+</html>
