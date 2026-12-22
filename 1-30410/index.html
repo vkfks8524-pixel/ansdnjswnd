@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>힐링 | Healing</title>
+
+<style>
+@font-face {
+    font-family: "Shortcake";
+    src: url("제목.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Strawberry";
+    src: url("손글씨.woff2") format("woff2");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf2;
+    color: #574b45;
+    font-family: Arial, sans-serif;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* 상단 메뉴 */
+
+header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffaf2;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: "Shortcake", serif;
+    font-size: 32px;
+    color: #75452c;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #574b45;
+    font-size: 15px;
+}
+
+.cart-open {
+    background: #d9859a;
+    color: white;
+    border: none;
+    padding: 11px 19px;
+    border-radius: 25px;
+}
+
+/* 첫 화면 */
+
+.hero {
+    min-height: 650px;
+    padding: 65px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-family: "Shortcake", serif;
+    font-size: clamp(55px, 8vw, 100px);
+    color: #75452c;
+    margin-bottom: 25px;
+}
+
+.hero-text h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.hero-text p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 30px;
+    background: #d9859a;
+    color: white;
+    text-decoration: none;
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 520px;
+}
+
+.hero-image img {
+    width: 100%;
+    display: block;
+    border-radius: 220px 220px 20px 20px;
+    object-fit: cover;
+}
+
+/* 메뉴 영역 */
+
+.menu-section {
+    padding: 90px 8%;
+    background: #f8eee2;
+}
+
+.section-title {
+    text-align: center;
+    font-family: "Shortcake", serif;
+    font-size: 48px;
+    color: #75452c;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    text-align: center;
+    margin-bottom: 55px;
+    color: #8b786c;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.menu-photo img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: opacity 0.3s;
+}
+
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px;
+    background: #fffaf2;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.menu-item:hover {
+    background: #f4dce0;
+    transform: translateY(-3px);
+}
+
+.menu-info {
+    flex: 1;
+}
+
+.menu-name {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.menu-price {
+    color: #9b7664;
+    font-size: 16px;
+}
+
+.add-button {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #d9859a;
+    color: white;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+/* 힐링 이야기 */
+
+.story-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 430px;
+    background: #d9859a;
+}
+
+.story-text {
+    padding: 75px 12%;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.story-text h2 {
+    font-family: "Shortcake", serif;
+    font-size: 45px;
+    margin-bottom: 25px;
+}
+
+.story-text p {
+    font-size: 20px;
+    line-height: 1.9;
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    object-fit: cover;
+    display: block;
+}
+
+/* 하단 */
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #927d70;
+    font-size: 14px;
+}
+
+/* 장바구니 */
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 200;
+}
+
+.overlay.active {
+    display: block;
+}
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 380px;
+    max-width: 90%;
+    height: 100%;
+    padding: 30px 25px;
+    background: #fffaf2;
+    z-index: 201;
+    transition: right 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-panel.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.cart-header h2 {
+    color: #75452c;
+}
+
+.close-cart {
+    border: none;
+    background: none;
+    font-size: 28px;
+    color: #75452c;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eadbd0;
+}
+
+.cart-item-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.cart-item-price {
+    font-size: 14px;
+    color: #927d70;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity button {
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 50%;
+    background: #f1dce0;
+    color: #75452c;
+    font-size: 17px;
+}
+
+.cart-bottom {
+    border-top: 1px solid #eadbd0;
+    padding-top: 20px;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: bold;
+    color: #75452c;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 40px 0;
+    color: #927d70;
+}
+
+/* 모바일 */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 13px;
+        font-size: 13px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .cart-open {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 25px 6% 55px;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .hero-image {
+        order: 1;
+        width: 100%;
+        max-width: none;
+    }
+
+    .hero-text {
+        order: 2;
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-image img {
+        border-radius: 15px;
+        max-height: 470px;
+        object-fit: cover;
+    }
+
+    .hero-text h1 {
+        font-size: 55px;
+        margin-bottom: 15px;
+    }
+
+    .hero-text h2 {
+        font-size: 22px;
+    }
+
+    .hero-text p {
+        font-size: 17px;
+        margin-bottom: 20px;
+    }
+
+    .menu-section {
+        padding: 60px 5%;
+    }
+
+    .section-title {
+        font-size: 38px;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .menu-photo img {
+        height: 280px;
+    }
+
+    .menu-item {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .menu-name {
+        font-size: 15px;
+    }
+
+    .menu-price {
+        font-size: 14px;
+    }
+
+    .menu-thumbnail {
+        width: 55px;
+        height: 55px;
+        border-radius: 8px;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    .add-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .story-section {
+        grid-template-columns: 1fr;
+    }
+
+    .story-text {
+        padding: 55px 8%;
+    }
+
+    .story-text h2 {
+        font-size: 38px;
+    }
+
+    .story-text p {
+        font-size: 17px;
+    }
+
+    .story-image img {
+        min-height: 280px;
+        max-height: 350px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">힐링</div>
+
+    <nav>
+        <a href="#menu">메뉴</a>
+        <a href="#story">힐링 이야기</a>
+        <button class="cart-open" onclick="openCart()">
+            담은 메뉴 <span id="cartCount">0</span>
+        </button>
+    </nav>
+</header>
+
+<!-- 첫 화면 -->
+
+<section class="hero">
+
+    <div class="hero-text">
+        <h1>cheesecake</h1>
+        <h2>바스크 치즈 케이크</h2>
+        <p>1개 6,000원</p>
+        <a href="#menu" class="hero-button">메뉴 보기</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="네번째 포스터.png" alt="힐링 바스크 치즈 케이크">
+    </div>
+
+</section>
+
+<!-- 메뉴 -->
+
+<section class="menu-section" id="menu">
+
+    <h2 class="section-title">Our Menu</h2>
+    <p class="section-description">
+        힐링에서 준비한 달콤한 메뉴를 만나보세요.
+    </p>
+
+    <div class="menu-container">
+
+        <div class="menu-photo">
+            <img id="menuImage" src="딸기케이크.webp" alt="메뉴 사진">
+        </div>
+
+        <div class="menu-list">
+
+            <div class="menu-item"
+                 data-image="딸기케이크.webp"
+                 onmouseenter="changeMenuImage(this)"
+                 onclick="changeMenuImage(this)">
+
+                <img class="menu-thumbnail" src="딸기케이크.webp" alt="바스크 치즈 케이크">
+
+                <div class="menu-info">
+                    <div class="menu-name">바스크 치즈 케이크</div>
+                    <div class="menu-price">6,000원</div>
+                </div>
+
+                <button class="add-button"
+                    onclick="addToCart('바스크 치즈 케이크',6000); event.stopPropagation();">
+                    +
+                </button>
+            </div>
+
+            <div class="menu-item"
+                 data-image="소금빵.webp"
+                 onmouseenter="changeMenuImage(this)"
+                 onclick="changeMenuImage(this)">
+
+                <img class="menu-thumbnail" src="소금빵.webp" alt="초코 소라빵">
+
+                <div class="menu-info">
+                    <div class="menu-name">초코 소라빵</div>
+                    <div class="menu-price">2,500원</div>
+                </div>
+
+                <button class="add-button"
+                    onclick="addToCart('초코 소라빵',2500); event.stopPropagation();">
+                    +
+                </button>
+            </div>
+
+            <div class="menu-item"
+                 data-image="아메리카노.webp"
+                 onmouseenter="changeMenuImage(this)"
+                 onclick="changeMenuImage(this)">
+
+                <img class="menu-thumbnail" src="아메리카노.webp" alt="딸기 라떼">
+
+                <div class="menu-info">
+                    <div class="menu-name">딸기 라떼</div>
+                    <div class="menu-price">3,000원</div>
+                </div>
+
+                <button class="add-button"
+                    onclick="addToCart('딸기 라떼',3000); event.stopPropagation();">
+                    +
+                </button>
+            </div>
+
+            <div class="menu-item"
+                 data-image="바닐라라테.webp"
+                 onmouseenter="changeMenuImage(this)"
+                 onclick="changeMenuImage(this)">
+
+                <img class="menu-thumbnail" src="바닐라라테.webp" alt="망고 아이스티">
+
+                <div class="menu-info">
+                    <div class="menu-name">망고 아이스티</div>
+                    <div class="menu-price">3,500원</div>
+                </div>
+
+                <button class="add-button"
+                    onclick="addToCart('망고 아이스티',3500); event.stopPropagation();">
+                    +
+                </button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 힐링 이야기 -->
+
+<section class="story-section" id="story">
+
+    <div class="story-text">
+        <h2>힐링 이야기</h2>
+        <p>
+            어디를 가도 달콤한 딸기와 연유가 생각나는 딸기라떼.
+        </p>
+    </div>
+
+    <div class="story-image">
+        <img src="제과실.webp" alt="힐링 이야기 사진">
+    </div>
+
+</section>
+
+<footer>
+    <p>HEALING · 달콤한 하루를 선물합니다.</p>
+</footer>
+
+<!-- 장바구니 -->
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+        <h2>담은 메뉴</h2>
+        <button class="close-cart" onclick="closeCart()">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+        <p class="empty-cart">아직 담은 메뉴가 없습니다.</p>
+    </div>
+
+    <div class="cart-bottom">
+        <div class="total">
+            <span>총 합계</span>
+            <span id="totalPrice">0원</span>
+        </div>
+    </div>
+
+</aside>
+
+<script>
+
+/* 메뉴 사진 변경 */
+
+function changeMenuImage(item) {
+    const image = item.dataset.image;
+    document.getElementById("menuImage").src = image;
+}
+
+/* 장바구니 */
+
+let cart = [];
+
+function addToCart(name, price) {
+
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+}
+
+function changeQuantity(name, amount) {
+
+    const item = cart.find(item => item.name === name);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(item => item.name !== name);
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+
+    const cartItems = document.getElementById("cartItems");
+    const totalPrice = document.getElementById("totalPrice");
+    const cartCount = document.getElementById("cartCount");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+    let count = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+            '<p class="empty-cart">아직 담은 메뉴가 없습니다.</p>';
+    }
+
+    cart.forEach(item => {
+
+        const itemTotal = item.price * item.quantity;
+
+        total += itemTotal;
+        count += item.quantity;
+
+        const div = document.createElement("div");
+        div.className = "cart-item";
+
+        const info = document.createElement("div");
+
+        const name = document.createElement("div");
+        name.className = "cart-item-name";
+        name.textContent = item.name;
+
+        const price = document.createElement("div");
+        price.className = "cart-item-price";
+        price.textContent = itemTotal.toLocaleString("ko-KR") + "원";
+
+        info.appendChild(name);
+        info.appendChild(price);
+
+        const quantity = document.createElement("div");
+        quantity.className = "quantity";
+
+        const minus = document.createElement("button");
+        minus.textContent = "−";
+        minus.onclick = () => changeQuantity(item.name, -1);
+
+        const number = document.createElement("span");
+        number.textContent = item.quantity;
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.onclick = () => changeQuantity(item.name, 1);
+
+        quantity.appendChild(minus);
+        quantity.appendChild(number);
+        quantity.appendChild(plus);
+
+        div.appendChild(info);
+        div.appendChild(quantity);
+
+        cartItems.appendChild(div);
+    });
+
+    totalPrice.textContent = total.toLocaleString("ko-KR") + "원";
+    cartCount.textContent = count;
+}
+
+/* 장바구니 열기 */
+
+function openCart() {
+    document.getElementById("cartPanel").classList.add("active");
+    document.getElementById("overlay").classList.add("active");
+}
+
+/* 장바구니 닫기 */
+
+function closeCart() {
+    document.getElementById("cartPanel").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>
