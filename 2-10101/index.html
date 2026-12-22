@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오후의 제과점</title>
+
+    <style>
+        :root {
+            --cream: #faf6eb;
+            --green: #234536;
+            --strawberry: #b83e48;
+            --light-red: #f5e5e1;
+            --border: #d9d8cb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--cream);
+            color: var(--green);
+            font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+            line-height: 1.8;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .hero {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 64px 24px;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            display: block;
+            width: 48px;
+            height: 4px;
+            margin-bottom: 32px;
+            background-color: var(--strawberry);
+            border-radius: 2px;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            font-size: clamp(32px, 7vw, 64px);
+            font-weight: 700;
+            letter-spacing: -0.06em;
+            line-height: 1.4;
+        }
+
+        .hero p {
+            margin: 0 0 36px;
+            font-size: clamp(16px, 3vw, 20px);
+        }
+
+        .menu-button {
+            display: inline-block;
+            max-width: 100%;
+            padding: 14px 32px;
+            background-color: var(--strawberry);
+            color: var(--cream);
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .menu-button:hover {
+            background-color: #96313b;
+        }
+
+        .menu-button:focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 5px;
+        }
+
+        #menu {
+            padding: 80px 24px 100px;
+            border-top: 1px solid var(--border);
+        }
+
+        .menu-container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            margin: 0 0 40px;
+            font-size: clamp(26px, 5vw, 36px);
+            text-align: center;
+            letter-spacing: -0.04em;
+        }
+
+        .menu-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: center;
+        }
+
+        .menu-content {
+            min-width: 0;
+        }
+
+        .menu-photo {
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+        }
+
+        .menu-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .recommendation {
+            margin-bottom: 32px;
+            padding: 36px 24px;
+            background-color: var(--green);
+            color: var(--cream);
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .recommendation h3 {
+            margin: 0 0 16px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .recommendation-name {
+            margin: 0 0 12px;
+            font-size: clamp(24px, 5vw, 36px);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.5;
+        }
+
+        .recommendation-description {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .menu-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px 20px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 20px;
+        }
+
+        .menu-name {
+            flex: 1 1 150px;
+            min-width: 0;
+        }
+
+        .menu-price {
+            margin-left: auto;
+            white-space: nowrap;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .featured-menu {
+            margin-bottom: 12px;
+            padding: 24px;
+            background-color: var(--light-red);
+            border: 1px solid var(--strawberry);
+            border-radius: 6px;
+        }
+
+        .featured-label {
+            display: block;
+            width: 100%;
+            margin-bottom: 4px;
+            color: var(--strawberry);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .featured-menu .menu-name {
+            font-weight: 700;
+        }
+
+        .featured-menu .menu-price {
+            color: var(--strawberry);
+        }
+
+        @media (max-width: 768px) {
+            .menu-container {
+                max-width: 640px;
+            }
+
+            .menu-layout {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 48px 20px;
+            }
+
+            #menu {
+                padding: 60px 20px 80px;
+            }
+
+            .recommendation {
+                padding: 28px 16px;
+            }
+
+            .recommendation-description {
+                font-size: 15px;
+            }
+
+            .menu-item {
+                padding: 20px 0;
+                font-size: 17px;
+                gap: 8px 12px;
+            }
+
+            .featured-menu {
+                padding: 20px 16px;
+            }
+
+            .menu-button {
+                padding: 14px 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .menu-button {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section class="hero" aria-labelledby="shop-title">
+            <h1 id="shop-title">오후의 제과점</h1>
+
+            <p>달콤한 한 입으로 잠시 쉬어 가세요.</p>
+
+            <a href="#menu" class="menu-button">메뉴와 가격 보기</a>
+        </section>
+
+        <section id="menu" aria-labelledby="menu-title">
+            <div class="menu-container">
+                <h2 id="menu-title">메뉴</h2>
+
+                <div class="menu-layout">
+                    <div class="menu-content">
+
+                        <section class="recommendation"
+                                 aria-labelledby="recommendation-title">
+                            <h3 id="recommendation-title">오늘의 추천</h3>
+
+                            <p class="recommendation-name">
+                                아메리카노 4,000원
+                            </p>
+
+                            <p class="recommendation-description">
+                                고소한 향이 나고 끝맛이 깔끔해요.
+                            </p>
+                        </section>
+
+                        <ul class="menu-list">
+                            <li class="menu-item featured-menu">
+                                <span class="featured-label">대표 메뉴</span>
+                                <span class="menu-name">딸기 케이크 1조각</span>
+                                <span class="menu-price">7,500원</span>
+                            </li>
+
+                            <li class="menu-item">
+                                <span class="menu-name">소금빵</span>
+                                <span class="menu-price">3,200원</span>
+                            </li>
+
+                            <li class="menu-item">
+                                <span class="menu-name">아메리카노</span>
+                                <span class="menu-price">4,000원</span>
+                            </li>
+
+                            <li class="menu-item">
+                                <span class="menu-name">바닐라 라테</span>
+                                <span class="menu-price">5,000원</span>
+                            </li>
+                        </ul>
+
+                    </div>
+
+                    <figure class="menu-photo">
+                        <img src="./두번째 메뉴판.png"
+                             alt="오후의 제과점 메뉴판">
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
