@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>디저트 카페</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Malgun Gothic", sans-serif;
+    background: #f5fbff;
+    color: #34495a;
+}
+
+header {
+    text-align: center;
+    padding: 55px 20px;
+    background: #dff3ff;
+}
+
+header .small-title {
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+header h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+header p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.main-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #5b9fc5;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+}
+
+.signature {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.signature h2 {
+    margin: 10px 0;
+    font-size: 27px;
+}
+
+.signature .price {
+    font-weight: bold;
+    color: #5b9fc5;
+}
+
+#menu {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 25px 60px;
+}
+
+.store-story {
+    background: #e8f6ff;
+    padding: 22px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.store-story h2 {
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+.store-story p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* 크리스마스 한정 메뉴 */
+.christmas-section {
+    margin-bottom: 30px;
+    scroll-margin-top: 20px;
+}
+
+.christmas-label {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: #b34b55;
+    margin-bottom: 12px;
+}
+
+.christmas-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 20px;
+    padding: 20px;
+    background: #fffafa;
+    border: 1px solid #ead5d5;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px rgba(120, 70, 70, 0.08);
+}
+
+.christmas-poster {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.christmas-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.christmas-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    min-width: 0;
+}
+
+.christmas-info h2 {
+    margin: 0 0 15px;
+    color: #a43f4c;
+    font-size: 25px;
+}
+
+.christmas-info .christmas-name {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 0 0 12px;
+}
+
+.christmas-info .christmas-price {
+    font-size: 17px;
+    font-weight: bold;
+    color: #a43f4c;
+    margin: 0 0 10px;
+}
+
+.christmas-info .christmas-period {
+    font-size: 14px;
+    margin: 0 0 18px;
+    color: #687985;
+}
+
+.christmas-info .christmas-description {
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 0 20px;
+    overflow-wrap: break-word;
+}
+
+.poster-again-button {
+    align-self: flex-start;
+    border: none;
+    border-radius: 22px;
+    background: #a43f4c;
+    color: white;
+    padding: 11px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.menu-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.menu-heading .small-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #5b9fc5;
+    font-weight: bold;
+}
+
+.menu-heading h2 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.recommend {
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(80, 130, 160, 0.08);
+}
+
+.recommend h3 {
+    margin: 0 0 10px;
+    color: #5b9fc5;
+}
+
+.recommend p {
+    margin: 7px 0;
+    line-height: 1.6;
+}
+
+.packing-guide {
+    background: #e8f6ff;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.packing-title {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: #34495a;
+    cursor: pointer;
+}
+
+.packing-arrow {
+    font-size: 20px;
+    transition: transform 0.2s;
+}
+
+.packing-guide.open .packing-arrow {
+    transform: rotate(180deg);
+}
+
+.packing-content {
+    padding: 0 20px 18px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.menu-photo-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.menu-list {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(80, 130, 160, 0.08);
+    min-width: 0;
+}
+
+.menu-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8eef2;
+}
+
+.menu-item:first-child {
+    padding-top: 5px;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+    padding-bottom: 5px;
+}
+
+.menu-name {
+    font-size: 15px;
+    font-weight: bold;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.menu-price {
+    font-size: 14px;
+    font-weight: bold;
+    color: #5b9fc5;
+    white-space: nowrap;
+}
+
+.quantity {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: #dff3ff;
+    color: #34495a;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.quantity span {
+    min-width: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.menu-photo-box {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 12px rgba(80, 130, 160, 0.08);
+}
+
+.menu-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cart {
+    background: #e8f6ff;
+    border-radius: 18px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.cart h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.cart-hint {
+    font-size: 13px;
+    color: #718899;
+    margin-bottom: 20px;
+}
+
+.cart-list {
+    font-size: 14px;
+    line-height: 2;
+}
+
+.cart-total {
+    border-top: 1px solid #c9e1ef;
+    margin-top: 15px;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #dff3ff;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* 크리스마스 포스터 팝업 */
+.poster-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(25, 35, 45, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.poster-overlay[hidden] {
+    display: none;
+}
+
+.poster-popup {
+    width: min(460px, 100%);
+    max-height: calc(100vh - 30px);
+    max-height: calc(100dvh - 30px);
+    background: #fffafa;
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.25);
+}
+
+.popup-image-wrap {
+    width: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.popup-image-wrap img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.popup-buttons {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+
+.popup-buttons button {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.popup-close {
+    background: #e8eef2;
+    color: #34495a;
+}
+
+.popup-menu {
+    background: #a43f4c;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 40px 15px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    #menu {
+        padding: 20px 15px 45px;
+    }
+
+    .store-story {
+        margin-bottom: 20px;
+    }
+
+    .christmas-card {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .christmas-poster {
+        width: 100%;
+        height: auto;
+    }
+
+    .christmas-poster img {
+        width: 100%;
+        height: auto;
+    }
+
+    .christmas-info {
+        padding: 12px 5px;
+    }
+
+    .christmas-info h2 {
+        font-size: 22px;
+    }
+
+    .poster-again-button {
+        align-self: flex-start;
+    }
+
+    .menu-photo-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu-list {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .menu-photo-box {
+        width: 100%;
+        min-height: 0;
+        height: auto;
+    }
+
+    .menu-photo {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .menu-name {
+        font-size: 14px;
+    }
+
+    .menu-price {
+        font-size: 13px;
+    }
+
+    .poster-overlay {
+        padding: 10px;
+    }
+
+    .poster-popup {
+        width: min(420px, 100%);
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .popup-image-wrap img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+    }
+
+    .popup-buttons button {
+        padding: 12px 6px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="small-title">BAKERY & DESSERT</div>
+    <h1>디저트 카페</h1>
+    <p>달콤한 디저트로 일상에 행복을 전하는 디저트 카페입니다.</p>
+    <a href="#menu" class="main-button">메뉴와 가격 보기</a>
+</header>
+
+<section class="signature">
+    <div class="small-title">SIGNATURE DESSERT</div>
+    <h2>대표 메뉴</h2>
+    <p>생크림 딸기 케이크 1조각</p>
+    <p class="price">7,500원</p>
+</section>
+
+<section id="menu">
+
+    <div class="store-story">
+        <h2>가게 이야기</h2>
+        <p>
+            “특별한 날이 아니어도 괜찮아요.<br>
+            평범한 오늘이 조금 더 달콤해질 수 있도록,<br>
+            디저트 카페가 함께할게요.”
+        </p>
+    </div>
+
+    <!-- 크리스마스 한정 메뉴 -->
+    <section class="christmas-section" id="christmas">
+        <div class="christmas-label">
+            CHRISTMAS LIMITED
+        </div>
+
+        <div class="christmas-card">
+
+            <div class="christmas-poster">
+                <img
+                    src="./크리스마스.png"
+                    alt="베리 크리스마스 타르트 포스터"
+                >
+            </div>
+
+            <div class="christmas-info">
+                <h2>크리스마스 한정</h2>
+
+                <p class="christmas-name">
+                    베리 크리스마스 타르트
+                </p>
+
+                <p class="christmas-price">
+                    1개 6,500원
+                </p>
+
+                <p class="christmas-period">
+                    판매 기간 : 12.18 – 12.25
+                </p>
+
+                <p class="christmas-description">
+                    “별 모양 타르트와 딸기 꽃 장식을 활용한
+                    크리스마스 분위기 타르트”
+                </p>
+
+                <button
+                    type="button"
+                    class="poster-again-button"
+                    id="posterAgain"
+                >
+                    포스터 다시 보기
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="menu-heading">
+        <div class="small-title">OUR DESSERT</div>
+        <h2>MENU</h2>
+    </div>
+
+    <div class="recommend">
+        <h3>오늘의 추천</h3>
+        <p><strong>레몬 머랭 타르트 5,000원</strong></p>
+        <p>달콤함 속에 상큼함 한 스푼!</p>
+    </div>
+
+    <div class="packing-guide" id="packingGuide">
+        <button
+            type="button"
+            class="packing-title"
+            id="packingToggle"
+            aria-expanded="false"
+            aria-controls="packingContent"
+        >
+            <span>포장 안내</span>
+            <span class="packing-arrow" aria-hidden="true">⌄</span>
+        </button>
+
+        <div class="packing-content" id="packingContent" hidden>
+            한 개부터 작은 상자에 담아 드려요.
+        </div>
+    </div>
+
+    <div class="menu-photo-layout">
+
+        <div class="menu-list">
+
+            <div class="menu-item">
+                <div class="menu-name">생크림 딸기 케이크 1조각</div>
+                <div class="menu-price">7,500원</div>
+                <div class="quantity">
+                    <button onclick="changeQuantity(0, -1)">−</button>
+                    <span id="count0">0</span>
+                    <button onclick="changeQuantity(0, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-name">레몬 머랭 타르트</div>
+                <div class="menu-price">5,000원</div>
+                <div class="quantity">
+                    <button onclick="changeQuantity(1, -1)">−</button>
+                    <span id="count1">0</span>
+                    <button onclick="changeQuantity(1, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-name">피스타치오 가나슈 타르트</div>
+                <div class="menu-price">6,000원</div>
+                <div class="quantity">
+                    <button onclick="changeQuantity(2, -1)">−</button>
+                    <span id="count2">0</span>
+                    <button onclick="changeQuantity(2, 1)">+</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-name">얼그레이 복숭아 무스 케이크</div>
+                <div class="menu-price">6,500원</div>
+                <div class="quantity">
+                    <button onclick="changeQuantity(3, -1)">−</button>
+                    <span id="count3">0</span>
+                    <button onclick="changeQuantity(3, 1)">+</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="menu-photo-box">
+            <img
+                src="./네번쨰 메뉴판.png"
+                alt="디저트 카페 메뉴판"
+                class="menu-photo"
+            >
+        </div>
+
+    </div>
+
+    <div class="cart">
+        <h2>담은 메뉴</h2>
+        <div class="cart-hint">원하는 디저트를 골라 담아보세요.</div>
+
+        <div class="cart-list" id="cartList">
+            아직 담은 메뉴가 없습니다.
+        </div>
+
+        <div class="cart-total">
+            <span>총 금액</span>
+            <span id="totalPrice">0원</span>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    BAKERY & DESSERT
+</footer>
+
+<!-- 크리스마스 포스터 팝업 -->
+<div
+    class="poster-overlay"
+    id="posterPopup"
+    role="dialog"
+    aria-modal="true"
+    aria-label="크리스마스 한정 메뉴 포스터"
+    hidden
+>
+    <div class="poster-popup">
+
+        <div class="popup-image-wrap">
+            <img
+                src="./크리스마스.png"
+                alt="베리 크리스마스 타르트 크리스마스 포스터"
+            >
+        </div>
+
+        <div class="popup-buttons">
+            <button
+                type="button"
+                class="popup-close"
+                id="popupClose"
+            >
+                닫기
+            </button>
+
+            <button
+                type="button"
+                class="popup-menu"
+                id="popupMenu"
+            >
+                한정 메뉴 보기
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const menus = [
+    { name: "생크림 딸기 케이크 1조각", price: 7500 },
+    { name: "레몬 머랭 타르트", price: 5000 },
+    { name: "피스타치오 가나슈 타르트", price: 6000 },
+    { name: "얼그레이 복숭아 무스 케이크", price: 6500 }
+];
+
+const quantities = [0, 0, 0, 0];
+
+function changeQuantity(index, amount) {
+    quantities[index] += amount;
+
+    if (quantities[index] < 0) {
+        quantities[index] = 0;
+    }
+
+    document.getElementById("count" + index).textContent =
+        quantities[index];
+
+    updateCart();
+}
+
+function updateCart() {
+    const cartList = document.getElementById("cartList");
+    const totalPrice = document.getElementById("totalPrice");
+
+    let total = 0;
+    let html = "";
+    let hasItem = false;
+
+    menus.forEach((menu, index) => {
+        if (quantities[index] > 0) {
+            hasItem = true;
+
+            const subtotal = menu.price * quantities[index];
+            total += subtotal;
+
+            html += `
+                <div>
+                    ${menu.name} × ${quantities[index]}개
+                    = ${subtotal.toLocaleString()}원
+                </div>
+            `;
+        }
+    });
+
+    if (!hasItem) {
+        html = "아직 담은 메뉴가 없습니다.";
+    }
+
+    cartList.innerHTML = html;
+    totalPrice.textContent = total.toLocaleString() + "원";
+}
+
+/* 포장 안내 */
+const packingToggle = document.getElementById("packingToggle");
+const packingContent = document.getElementById("packingContent");
+const packingGuide = document.getElementById("packingGuide");
+
+packingToggle.addEventListener("click", function () {
+    const isOpen =
+        packingToggle.getAttribute("aria-expanded") === "true";
+
+    packingToggle.setAttribute("aria-expanded", !isOpen);
+    packingContent.hidden = isOpen;
+    packingGuide.classList.toggle("open", !isOpen);
+});
+
+/* 크리스마스 포스터 팝업 */
+const posterPopup = document.getElementById("posterPopup");
+const popupClose = document.getElementById("popupClose");
+const popupMenu = document.getElementById("popupMenu");
+const posterAgain = document.getElementById("posterAgain");
+
+function openPosterPopup() {
+    posterPopup.hidden = false;
+    document.body.style.overflow = "hidden";
+    popupClose.focus();
+}
+
+function closePosterPopup() {
+    posterPopup.hidden = true;
+    document.body.style.overflow = "";
+}
+
+function showChristmasMenu() {
+    closePosterPopup();
+
+    document.getElementById("christmas").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+/* 홈페이지를 열 때 팝업 표시 */
+window.addEventListener("DOMContentLoaded", function () {
+    openPosterPopup();
+});
+
+/* 닫기 버튼 */
+popupClose.addEventListener("click", function () {
+    closePosterPopup();
+});
+
+/* 한정 메뉴 보기 버튼 */
+popupMenu.addEventListener("click", function () {
+    showChristmasMenu();
+});
+
+/* 포스터 다시 보기 버튼 */
+posterAgain.addEventListener("click", function () {
+    openPosterPopup();
+});
+
+/* Esc 키로 팝업 닫기 */
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !posterPopup.hidden) {
+        closePosterPopup();
+    }
+});
+
+/* 팝업 바깥 영역을 눌러도 닫기 */
+posterPopup.addEventListener("click", function (event) {
+    if (event.target === posterPopup) {
+        closePosterPopup();
+    }
+});
+</script>
+
+</body>
+</html>
