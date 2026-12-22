@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>땡겨부러</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+            background: #dff4fa;
+            color: #263b46;
+        }
+
+        body.popup-open {
+            overflow: hidden;
+        }
+
+        .hero {
+            min-height: 330px;
+            padding: 75px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #c9edf6;
+        }
+
+        .hero-small {
+            font-size: 13px;
+            letter-spacing: 4px;
+            color: #e34d43;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            margin: 15px 0;
+            font-size: 48px;
+            color: #263b46;
+        }
+
+        .hero p {
+            margin: 5px 0 25px;
+            font-size: 17px;
+        }
+
+        .main-button {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 30px;
+            background: #e34d43;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .menu-section {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 55px 20px;
+        }
+
+        .section-heading {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section-heading span {
+            color: #e34d43;
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .section-heading h2 {
+            margin: 10px 0;
+            font-size: 30px;
+        }
+
+        /* 크리스마스 한정 메뉴 */
+        .christmas-card {
+            margin-bottom: 35px;
+            padding: 25px;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(38, 59, 70, 0.07);
+        }
+
+        .christmas-label {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #e34d43;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .christmas-content {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .christmas-description {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .christmas-description h3 {
+            margin: 0 0 12px;
+            font-size: 25px;
+            line-height: 1.4;
+            color: #263b46;
+        }
+
+        .christmas-price {
+            margin: 0 0 12px;
+            color: #e34d43;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .christmas-period {
+            margin: 0 0 15px;
+            font-size: 14px;
+            color: #71818a;
+        }
+
+        .christmas-intro {
+            margin: 0 0 18px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #53636c;
+        }
+
+        .christmas-poster {
+            display: block;
+            flex: 0 1 42%;
+            width: 42%;
+            max-width: 320px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .poster-again-button {
+            padding: 10px 17px;
+            border: none;
+            border-radius: 25px;
+            background: #263b46;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .poster-again-button:hover {
+            background: #e34d43;
+        }
+
+        /* 크리스마스 포스터 팝업 */
+        .poster-popup {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.78);
+        }
+
+        .poster-popup.show {
+            display: flex;
+        }
+
+        .popup-content {
+            width: 100%;
+            max-width: 520px;
+            max-height: calc(100vh - 30px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px;
+            border-radius: 14px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .popup-poster {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            max-height: calc(100vh - 125px);
+            height: auto;
+            object-fit: contain;
+            border-radius: 7px;
+        }
+
+        .popup-buttons {
+            display: flex;
+            width: 100%;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .popup-button {
+            flex: 1;
+            min-width: 0;
+            min-height: 44px;
+            padding: 10px 8px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .popup-close-button {
+            background: #e8eff1;
+            color: #263b46;
+        }
+
+        .popup-menu-button {
+            background: #e34d43;
+            color: white;
+        }
+
+        .popup-button:hover {
+            opacity: 0.85;
+        }
+
+        .recommend-card {
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 5px 18px rgba(38, 59, 70, 0.06);
+        }
+
+        .recommend-label {
+            margin-bottom: 10px;
+            color: #e34d43;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .recommend-card h3 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .recommend-card p {
+            margin: 0;
+            color: #71818a;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .menu-list {
+            padding: 10px 25px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 5px 18px rgba(38, 59, 70, 0.06);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 19px 0;
+            border-bottom: 1px solid #e8eff1;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .menu-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-price {
+            margin-right: 12px;
+            color: #e34d43;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .count-button {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: #e8f6fa;
+            color: #263b46;
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        .count-button:hover {
+            background: #c9edf6;
+        }
+
+        .signature-card {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 16px;
+            background: #263b46;
+            color: white;
+            text-align: center;
+        }
+
+        .signature-card span {
+            color: #f5a39c;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .signature-card h3 {
+            margin: 12px 0 5px;
+            font-size: 25px;
+        }
+
+        .signature-card p {
+            margin: 0;
+            color: #f5c5c1;
+            font-weight: bold;
+        }
+
+        .cart-card,
+        .story-card,
+        .packing-card {
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 5px 18px rgba(38, 59, 70, 0.06);
+        }
+
+        .cart-card h3,
+        .story-card h3,
+        .packing-card h3 {
+            margin: 0 0 18px;
+            font-size: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #edf1f2;
+            font-size: 14px;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+        }
+
+        .cart-item-count {
+            color: #71818a;
+            text-align: right;
+        }
+
+        .cart-empty {
+            color: #9aa8ae;
+            font-size: 14px;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #dce8eb;
+            font-weight: bold;
+        }
+
+        .cart-total {
+            color: #e34d43;
+            font-size: 20px;
+        }
+
+        .story-card p,
+        .packing-card p {
+            margin: 0;
+            color: #71818a;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        footer {
+            padding: 30px 20px;
+            background: #c9edf6;
+            color: #53636c;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                min-height: 290px;
+                padding: 55px 15px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .menu-section {
+                padding: 40px 15px;
+            }
+
+            .christmas-card {
+                padding: 20px;
+            }
+
+            .christmas-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 20px;
+            }
+
+            .christmas-description h3 {
+                font-size: 22px;
+            }
+
+            .christmas-poster {
+                flex: none;
+                width: 100%;
+                max-width: none;
+                height: auto;
+                object-fit: contain;
+            }
+
+            .menu-list {
+                padding: 10px 15px;
+            }
+
+            .menu-item {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 36px 36px;
+                grid-template-rows: auto auto;
+                align-items: center;
+                gap: 2px 8px;
+                padding: 16px 3px;
+            }
+
+            .menu-name {
+                grid-column: 1 / -1;
+                grid-row: 1;
+                font-size: 19px;
+            }
+
+            .menu-actions {
+                display: contents;
+            }
+
+            .menu-price {
+                grid-column: 1;
+                grid-row: 2;
+                margin-right: 0;
+                font-size: 16px;
+            }
+
+            .menu-actions .count-button:first-of-type {
+                grid-column: 2;
+                grid-row: 2;
+            }
+
+            .menu-actions .count-button:last-of-type {
+                grid-column: 3;
+                grid-row: 2;
+            }
+
+            .count-button {
+                width: 36px;
+                height: 36px;
+            }
+
+            .popup-content {
+                width: 100%;
+                max-width: 440px;
+                max-height: calc(100vh - 20px);
+                padding: 8px;
+            }
+
+            .popup-poster {
+                max-height: calc(100vh - 105px);
+                width: 100%;
+                object-fit: contain;
+            }
+
+            .popup-buttons {
+                gap: 8px;
+                margin-top: 8px;
+            }
+
+            .popup-button {
+                min-height: 42px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 크리스마스 포스터 팝업 -->
+    <div
+        class="poster-popup show"
+        id="poster-popup"
+        role="dialog"
+        aria-modal="true"
+        aria-label="크리스마스 한정 메뉴 안내"
+    >
+        <div class="popup-content">
+
+            <img
+                class="popup-poster"
+                src="크리스마스.png"
+                alt="땡겨부러 크리스마스 한정 메뉴 포스터"
+            >
+
+            <div class="popup-buttons">
+                <button
+                    class="popup-button popup-close-button"
+                    type="button"
+                    onclick="closePosterPopup()"
+                >
+                    닫기
+                </button>
+
+                <button
+                    class="popup-button popup-menu-button"
+                    type="button"
+                    onclick="goToChristmasMenu()"
+                >
+                    한정 메뉴 보기
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <header class="hero">
+        <div class="hero-small">BAKERY CAFE</div>
+        <h1>땡겨부러</h1>
+        <p>한 입 먹으면 계속 땡겨유</p>
+        <a href="#menu" class="main-button">메뉴와 가격 보기 ↓</a>
+    </header>
+
+    <main>
+        <section class="menu-section" id="menu">
+
+            <div class="section-heading">
+                <span>MENU</span>
+                <h2>땡겨부러 메뉴</h2>
+            </div>
+
+            <!-- 크리스마스 한정 메뉴 -->
+            <div class="christmas-card" id="christmas-menu">
+
+                <div class="christmas-label">
+                    CHRISTMAS LIMITED
+                </div>
+
+                <div class="christmas-content">
+
+                    <div class="christmas-description">
+
+                        <h3>매콤꼬소 육회 비빔밥</h3>
+
+                        <p class="christmas-price">
+                            1개 9,000원
+                        </p>
+
+                        <p class="christmas-period">
+                            판매 기간 · 12.19 – 12.25
+                        </p>
+
+                        <p class="christmas-intro">
+                            참기름에 버무린 밥 위에 매운 특제 양념소스를 육회에 비벼 올린다
+                        </p>
+
+                        <button
+                            class="poster-again-button"
+                            type="button"
+                            onclick="openPosterPopup()"
+                        >
+                            포스터 다시 보기
+                        </button>
+
+                    </div>
+
+                    <img
+                        class="christmas-poster"
+                        src="크리스마스.png"
+                        alt="땡겨부러 크리스마스 한정 메뉴 포스터"
+                    >
+
+                </div>
+            </div>
+
+            <div class="recommend-card">
+                <div class="recommend-label">오늘의 추천</div>
+                <h3>하얀연어 7,000원</h3>
+                <p>
+                    첫입은 소스의 새콤함과 연어의 부드럽고 끝에 고소한 향이 남아요.
+                </p>
+            </div>
+
+            <div class="menu-list">
+
+                <div class="menu-item">
+                    <span class="menu-name">빨간연어</span>
+                    <div class="menu-actions">
+                        <span class="menu-price">7,500원</span>
+                        <button class="count-button" type="button"
+                            onclick="changeCount('빨간연어', 7500, -1)">−</button>
+                        <button class="count-button" type="button"
+                            onclick="changeCount('빨간연어', 7500, 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-name">하얀연어</span>
+                    <div class="menu-actions">
+                        <span class="menu-price">7,000원</span>
+                        <button class="count-button" type="button"
+                            onclick="changeCount('하얀연어', 7000, -1)">−</button>
+                        <button class="count-button" type="button"
+                            onclick="changeCount('하얀연어', 7000, 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-name">매콤당면</span>
+                    <div class="menu-actions">
+                        <span class="menu-price">5,500원</span>
+                        <button class="count-button" type="button"
+                            onclick="changeCount('매콤당면', 5500, -1)">−</button>
+                        <button class="count-button" type="button"
+                            onclick="changeCount('매콤당면', 5500, 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <span class="menu-name">메밀소바</span>
+                    <div class="menu-actions">
+                        <span class="menu-price">4,000원</span>
+                        <button class="count-button" type="button"
+                            onclick="changeCount('메밀소바', 4000, -1)">−</button>
+                        <button class="count-button" type="button"
+                            onclick="changeCount('메밀소바', 4000, 1)">+</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="signature-card">
+                <span>SIGNATURE MENU</span>
+                <h3>빨간연어</h3>
+                <p>7,500원</p>
+            </div>
+
+            <div class="cart-card">
+                <h3>담은 메뉴</h3>
+
+                <div id="cart-items">
+                    <p class="cart-empty">아직 담은 메뉴가 없어요.</p>
+                </div>
+
+                <div class="cart-total-row">
+                    <span>총 금액</span>
+                    <span class="cart-total" id="cart-total">0원</span>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <h3>가게 이야기</h3>
+                <p>
+                    “매일 신선한 제품을 맛보고 그날의 맛을 확인해요.”
+                </p>
+            </div>
+
+            <div class="packing-card">
+                <h3>포장안내</h3>
+                <p>
+                    “메밀소바는 리뷰약속 해주시면 서비스로 드릴 수 있어요 (양은 기본 양 보단 적음)”
+                </p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        땡겨부러
+    </footer>
+
+    <script>
+        const cart = {};
+
+        // 장바구니 수량 변경
+        function changeCount(name, price, amount) {
+            if (!cart[name]) {
+                cart[name] = {
+                    price: price,
+                    count: 0
+                };
+            }
+
+            cart[name].count += amount;
+
+            if (cart[name].count <= 0) {
+                delete cart[name];
+            }
+
+            updateCart();
+        }
+
+        // 장바구니 화면 업데이트
+        function updateCart() {
+            const cartItems = document.getElementById("cart-items");
+            const cartTotal = document.getElementById("cart-total");
+
+            cartItems.innerHTML = "";
+
+            let total = 0;
+            let hasItems = false;
+
+            for (const name in cart) {
+                const item = cart[name];
+
+                if (item.count > 0) {
+                    hasItems = true;
+
+                    const itemTotal = item.price * item.count;
+                    total += itemTotal;
+
+                    const row = document.createElement("div");
+                    row.className = "cart-item";
+
+                    const itemName = document.createElement("span");
+                    itemName.className = "cart-item-name";
+                    itemName.textContent = name;
+
+                    const itemCount = document.createElement("span");
+                    itemCount.className = "cart-item-count";
+                    itemCount.textContent =
+                        item.count + "개 · " +
+                        itemTotal.toLocaleString("ko-KR") + "원";
+
+                    row.appendChild(itemName);
+                    row.appendChild(itemCount);
+
+                    cartItems.appendChild(row);
+                }
+            }
+
+            if (!hasItems) {
+                const empty = document.createElement("p");
+                empty.className = "cart-empty";
+                empty.textContent = "아직 담은 메뉴가 없어요.";
+                cartItems.appendChild(empty);
+            }
+
+            cartTotal.textContent =
+                total.toLocaleString("ko-KR") + "원";
+        }
+
+        // 포스터 팝업 열기
+        function openPosterPopup() {
+            const popup = document.getElementById("poster-popup");
+
+            popup.classList.add("show");
+            document.body.classList.add("popup-open");
+        }
+
+        // 포스터 팝업 닫기
+        function closePosterPopup() {
+            const popup = document.getElementById("poster-popup");
+
+            popup.classList.remove("show");
+            document.body.classList.remove("popup-open");
+        }
+
+        // 한정 메뉴 보기 버튼
+        function goToChristmasMenu() {
+            closePosterPopup();
+
+            document.getElementById("christmas-menu").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+        // Esc 키를 누르면 팝업 닫기
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                const popup = document.getElementById("poster-popup");
+
+                if (popup.classList.contains("show")) {
+                    closePosterPopup();
+                }
+            }
+        });
+
+        // 홈페이지를 열 때 팝업 표시
+        window.addEventListener("DOMContentLoaded", function() {
+            openPosterPopup();
+        });
+    </script>
+
+</body>
+</html>
