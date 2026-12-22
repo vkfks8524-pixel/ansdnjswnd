@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>쑥경이티하우스</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --surface: #fffdf8;
+      --ink: #241e1a;
+      --muted: #65574c;
+      --line: #d6c7ae;
+      --gold: #9e7b47;
+      --accent: #3d2c24;
+      --accent-text: #fffdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 248, 0.72), rgba(246, 241, 231, 0.92)),
+        repeating-linear-gradient(
+          90deg,
+          rgba(158, 123, 71, 0.08) 0px,
+          rgba(158, 123, 71, 0.08) 1px,
+          transparent 1px,
+          transparent 24px
+        );
+      border-bottom: 2px solid var(--line);
+    }
+
+    .hero-frame {
+      width: 100%;
+      max-width: 600px;
+      padding: clamp(28px, 6vw, 56px) clamp(20px, 5vw, 44px);
+      background-color: var(--surface);
+      border: 1px solid var(--gold);
+      outline: 4px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--line);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: clamp(0.8125rem, 3.2vw, 0.9375rem);
+      color: var(--gold);
+      letter-spacing: 0.16em;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.85rem, 7.5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .greeting {
+      margin: 0 0 28px;
+      font-size: clamp(1.05rem, 4.5vw, 1.3rem);
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-block;
+      max-width: 100%;
+      padding: 14px 26px;
+      background-color: var(--accent);
+      color: var(--accent-text);
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      font-size: clamp(0.95rem, 3.8vw, 1.05rem);
+      font-weight: 600;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      background-color: var(--gold);
+      color: var(--surface);
+    }
+
+    .menu-section {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: clamp(48px, 10vw, 76px) 16px 88px;
+    }
+
+    .menu-section h2 {
+      margin: 0 0 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gold);
+      font-size: clamp(1.35rem, 5.5vw, 1.8rem);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .featured-card {
+      margin: 0 0 20px;
+      padding: clamp(20px, 5vw, 28px);
+      background-color: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+    }
+
+    .featured-label {
+      margin: 0 0 8px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .featured-item {
+      margin: 0;
+      font-size: clamp(1.2rem, 5vw, 1.55rem);
+      font-weight: 700;
+    }
+
+    .today-pick {
+      margin: 0 0 20px;
+      padding: clamp(20px, 5vw, 28px);
+      background-color: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+    }
+
+    .today-pick-label {
+      margin: 0 0 8px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .today-pick-item {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 6vw, 2rem);
+      font-weight: 700;
+    }
+
+    .today-pick-note {
+      margin: 0;
+      font-size: clamp(1rem, 4.2vw, 1.15rem);
+      color: var(--muted);
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0 clamp(14px, 4vw, 24px);
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .menu-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 2px;
+      font-size: clamp(1.02rem, 4.3vw, 1.18rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .menu-list li:last-child {
+      border-bottom: none;
+    }
+
+    .menu-info {
+      display: inline;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .menu-name {
+      display: inline;
+    }
+
+    .menu-price {
+      display: inline;
+    }
+
+    .price-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      background-color: var(--surface);
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover,
+    .qty-btn:focus-visible {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    @media (max-width: 600px) {
+      .menu-list {
+        padding: 0 12px;
+      }
+
+      .menu-list li {
+        align-items: center;
+        gap: 8px;
+        padding: 14px 0;
+      }
+
+      .menu-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .menu-name {
+        font-size: 0.98rem;
+      }
+
+      .menu-price {
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .price-controls {
+        gap: 6px;
+      }
+
+      .qty-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 1.05rem;
+      }
+    }
+
+    .cart-card {
+      margin: 0 0 20px;
+      padding: clamp(20px, 5vw, 28px);
+      background-color: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+    }
+
+    .cart-label {
+      margin: 0 0 12px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .cart-empty {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .cart-items {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+    }
+
+    .cart-items li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(1rem, 4.1vw, 1.12rem);
+    }
+
+    .cart-items li:last-child {
+      border-bottom: none;
+    }
+
+    .cart-summary {
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: clamp(1.08rem, 4.5vw, 1.25rem);
+      font-weight: 700;
+    }
+
+    .story-card {
+      margin: 0 0 20px;
+      padding: clamp(24px, 6vw, 36px) clamp(18px, 5vw, 32px);
+      background-color: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .story-label {
+      margin: 0 0 12px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .story-quote {
+      margin: 0;
+      font-size: clamp(1.75rem, 7.5vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .packaging-card {
+      margin: 0;
+      padding: clamp(24px, 6vw, 36px) clamp(18px, 5vw, 32px);
+      background-color: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .packaging-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 6vw, 2.1rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .packaging-text {
+      margin: 0;
+      font-size: clamp(1.05rem, 4.3vw, 1.25rem);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-frame">
+      <p class="eyebrow">EAST &amp; WEST TEA HOUSE</p>
+      <h1>쑥경이티하우스</h1>
+      <p class="greeting">예경이가 다 해드려요</p>
+      <a class="btn" href="#menu">메뉴와 가격 보기</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="menu" class="menu-section" aria-label="메뉴와 가격">
+      <h2>메뉴</h2>
+
+      <div class="featured-card" aria-label="대표 메뉴">
+        <p class="featured-label">대표 메뉴</p>
+        <p class="featured-item">딸기 케이크 1조각 7,500원</p>
+      </div>
+
+      <div class="today-pick" aria-label="오늘의 추천">
+        <p class="today-pick-label">오늘의 추천</p>
+        <p class="today-pick-item">보이 숙차 6,000원</p>
+        <p class="today-pick-note">오래된 흙맛</p>
+      </div>
+
+      <ul class="menu-list">
+        <li>
+          <span class="menu-info">
+            <span class="menu-name">딸기 케이크 1조각</span>
+            <span class="menu-price">7,500원</span>
+          </span>
+          <span class="price-controls">
+            <button type="button" class="qty-btn" data-action="minus" data-id="cake" aria-label="딸기 케이크 1조각 빼기">−</button>
+            <button type="button" class="qty-btn" data-action="plus" data-id="cake" aria-label="딸기 케이크 1조각 담기">+</button>
+          </span>
+        </li>
+        <li>
+          <span class="menu-info">
+            <span class="menu-name">다식</span>
+            <span class="menu-price">6,000원</span>
+          </span>
+          <span class="price-controls">
+            <button type="button" class="qty-btn" data-action="minus" data-id="dasik" aria-label="다식 빼기">−</button>
+            <button type="button" class="qty-btn" data-action="plus" data-id="dasik" aria-label="다식 담기">+</button>
+          </span>
+        </li>
+        <li>
+          <span class="menu-info">
+            <span class="menu-name">홍차(우바)</span>
+            <span class="menu-price">4,000원</span>
+          </span>
+          <span class="price-controls">
+            <button type="button" class="qty-btn" data-action="minus" data-id="uva" aria-label="홍차(우바) 빼기">−</button>
+            <button type="button" class="qty-btn" data-action="plus" data-id="uva" aria-label="홍차(우바) 담기">+</button>
+          </span>
+        </li>
+        <li>
+          <span class="menu-info">
+            <span class="menu-name">보이 숙차</span>
+            <span class="menu-price">6,000원</span>
+          </span>
+          <span class="price-controls">
+            <button type="button" class="qty-btn" data-action="minus" data-id="puer" aria-label="보이 숙차 빼기">−</button>
+            <button type="button" class="qty-btn" data-action="plus" data-id="puer" aria-label="보이 숙차 담기">+</button>
+          </span>
+        </li>
+      </ul>
+
+      <section class="cart-card" aria-label="담은 메뉴">
+        <p class="cart-label">담은 메뉴</p>
+        <p id="cart-empty" class="cart-empty">담은 메뉴가 없습니다.</p>
+        <ul id="cart-items" class="cart-items"></ul>
+        <p class="cart-summary">
+          <span id="cart-count">총 0개</span>
+          <span id="cart-total">합계 0원</span>
+        </p>
+      </section>
+
+      <section class="story-card" aria-label="가게 이야기">
+        <p class="story-label">가게 이야기</p>
+        <p class="story-quote">“생크림 100%”</p>
+      </section>
+
+      <section class="packaging-card" aria-label="포장안내">
+        <h3 class="packaging-title">포장안내</h3>
+        <p class="packaging-text">“케이크 2조각 이상 박스 포장”</p>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const menus = {
+        cake: { name: '딸기 케이크 1조각', price: 7500, qty: 0 },
+        dasik: { name: '다식', price: 6000, qty: 0 },
+        uva: { name: '홍차(우바)', price: 4000, qty: 0 },
+        puer: { name: '보이 숙차', price: 6000, qty: 0 }
+      };
+
+      const emptyEl = document.getElementById('cart-empty');
+      const listEl = document.getElementById('cart-items');
+      const countEl = document.getElementById('cart-count');
+      const totalEl = document.getElementById('cart-total');
+
+      function formatWon(num) {
+        return num.toLocaleString('ko-KR') + '원';
+      }
+
+      function renderCart() {
+        const entries = Object.values(menus).filter((item) => item.qty > 0);
+        listEl.innerHTML = '';
+
+        let totalQty = 0;
+        let totalPrice = 0;
+
+        entries.forEach((item) => {
+          totalQty += item.qty;
+          const lineTotal = item.qty * item.price;
+          totalPrice += lineTotal;
+
+          const li = document.createElement('li');
+          const left = document.createElement('span');
+          left.textContent = `${item.name} ${item.qty}개`;
+          const right = document.createElement('span');
+          right.textContent = formatWon(lineTotal);
+          li.appendChild(left);
+          li.appendChild(right);
+          listEl.appendChild(li);
+        });
+
+        emptyEl.style.display = entries.length === 0 ? 'block' : 'none';
+        countEl.textContent = `총 ${totalQty}개`;
+        totalEl.textContent = `합계 ${formatWon(totalPrice)}`;
+      }
+
+      document.querySelectorAll('.qty-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const action = btn.dataset.action;
+          const item = menus[id];
+          if (!item) return;
+
+          if (action === 'plus') {
+            item.qty += 1;
+          } else if (action === 'minus' && item.qty > 0) {
+            item.qty -= 1;
+          }
+          renderCart();
+        });
+      });
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
