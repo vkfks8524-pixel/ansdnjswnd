@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일주일 베이커리</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#f5ecd8;color:#3d2b1f;font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",serif;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+header,section{max-width:840px;margin:0 auto;padding:32px 18px}
+header{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:76vh;gap:16px}
+.kicker{font-size:clamp(13px,2vw,15px);letter-spacing:.14em;color:#7a4b2a;border-top:1px solid #b89b78;border-bottom:1px solid #b89b78;padding:6px 14px}
+h1{font-size:clamp(34px,7vw,70px);letter-spacing:-.04em;margin:0;font-weight:700;color:#2f1f16}
+.intro{font-size:clamp(17px,2.8vw,22px);line-height:1.65;margin:0;color:#4a3526}
+.signature{margin:6px 0 4px;padding:12px 18px;border:1px dashed #9d7b56;background:#efe2c6;color:#4a3526;font-size:clamp(15px,2.3vw,17px);border-radius:6px;max-width:100%}
+a{display:inline-block;background:#7c3a2d;color:#fbf5e8;text-decoration:none;padding:15px 26px;border-radius:4px;border:1px solid #5c281e;font-weight:700;font-size:clamp(15px,2.2vw,17px);transition:background-color .2s ease}
+a:hover{background:#632c22}
+a:focus-visible{outline:3px solid #3d2b1f;outline-offset:3px}
+section{min-height:78vh;border-top:2px double #b89b78;background:#fbf5e8}
+h2{font-size:clamp(24px,4.2vw,34px);margin:0 0 18px;letter-spacing:.04em;color:#2f1f16}
+.today-pick{margin:0 auto 24px;padding:20px 18px;max-width:520px;border:1px solid #b89b78;background:#f5ecd8;border-radius:6px}
+.today-pick-label{display:inline-block;font-size:13px;letter-spacing:.08em;color:#7c3a2d;font-weight:700;margin-bottom:8px;border-bottom:1px solid #b89b78;padding-bottom:2px}
+.today-pick-menu{margin:0 0 8px;font-size:clamp(22px,4vw,30px);font-weight:700;color:#2f1f16;line-height:1.35}
+.today-pick-desc{margin:0;font-size:clamp(15px,2.4vw,18px);color:#4a3526;line-height:1.55}
+.xmas-box{margin:0 auto 24px;padding:22px 20px;max-width:680px;border:1px solid #b89b78;background:#f5ecd8;border-radius:6px;text-align:left;scroll-margin-top:24px}
+.xmas-label{display:inline-block;font-size:13px;letter-spacing:.08em;color:#7c3a2d;font-weight:700;margin-bottom:10px;border-bottom:1px solid #b89b78;padding-bottom:2px}
+.xmas-layout{display:flex;gap:20px;align-items:flex-start}
+.xmas-poster-wrap{flex:0 0 240px;max-width:100%}
+.xmas-poster{display:block;width:100%;height:auto;object-fit:contain;border-radius:4px;border:1px solid #c9b394;background:#efe2c6}
+.xmas-info{flex:1;min-width:0}
+.xmas-title{margin:0 0 6px;font-size:clamp(20px,3vw,24px);font-weight:700;color:#2f1f16}
+.xmas-meta{margin:0 0 12px;font-size:16px;font-weight:700;color:#7c3a2d}
+.xmas-desc{margin:0 0 16px;font-size:16px;line-height:1.7;color:#4a3526;white-space:pre-line}
+.reopen-btn{display:inline-block;background:#f5ecd8;color:#7c3a2d;border:1px solid #7c3a2d;border-radius:4px;padding:10px 16px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.reopen-btn:hover{background:#7c3a2d;color:#fbf5e8}
+.reopen-btn:focus-visible{outline:3px solid #3d2b1f;outline-offset:2px}
+ul{list-style:none;margin:0 auto 28px;padding:0;max-width:520px;border-top:1px solid #c9b394}
+li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;text-align:left;gap:8px 16px;padding:16px 4px;border-bottom:1px solid #c9b394;font-size:clamp(16px,2.5vw,19px)}
+.menu-name{min-width:0}
+.menu-right{display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0}
+strong{white-space:nowrap;color:#7c3a2d;font-weight:700}
+.qty-controls{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.qty-btn{width:30px;height:30px;border:1px solid #7c3a2d;background:#f5ecd8;color:#7c3a2d;font-size:18px;font-weight:700;line-height:1;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.qty-btn:hover{background:#7c3a2d;color:#fbf5e8}
+.qty-btn:focus-visible{outline:2px solid #3d2b1f;outline-offset:2px}
+.qty-count{min-width:20px;text-align:center;font-weight:700;font-size:16px}
+.cart-box{margin:0 auto 28px;padding:22px 20px;max-width:520px;border:1px solid #b89b78;background:#f5ecd8;border-radius:6px;text-align:left}
+.cart-label{display:inline-block;font-size:13px;letter-spacing:.08em;color:#7c3a2d;font-weight:700;margin-bottom:12px;border-bottom:1px solid #b89b78;padding-bottom:2px}
+.cart-empty{margin:0;color:#6b5240;font-size:16px;text-align:center;padding:8px 0}
+.cart-list{list-style:none;margin:0 0 14px;padding:0;border-top:none}
+.cart-item{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px dashed #c9b394;font-size:17px}
+.cart-summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:12px;border-top:1px solid #9d7b56;font-size:18px;font-weight:700;color:#2f1f16}
+.cart-summary strong{font-size:21px}
+.store-story{margin:0 auto 28px;padding:24px 20px;max-width:520px;border:1px solid #b89b78;background:#f5ecd8;border-radius:6px}
+.store-story-label{display:inline-block;font-size:13px;letter-spacing:.08em;color:#7c3a2d;font-weight:700;margin-bottom:12px;border-bottom:1px solid #b89b78;padding-bottom:2px}
+.store-story-quote{margin:0;font-size:clamp(22px,4.2vw,32px);font-weight:700;color:#2f1f16;line-height:1.45}
+.combo-pick{margin:0 auto 36px;padding:24px 20px;max-width:520px;border:1px solid #b89b78;background:#f5ecd8;border-radius:6px}
+.combo-pick-title{margin:0 0 10px;font-size:clamp(24px,4.5vw,32px);font-weight:700;color:#2f1f16;line-height:1.3}
+.combo-pick-desc{margin:0;font-size:clamp(15px,2.5vw,18px);color:#4a3526;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 크리스마스 포스터 팝업 */
+.poster-modal[hidden]{display:none}
+.poster-modal{position:fixed;inset:0;z-index:1000;background:rgba(47,31,22,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+.poster-dialog{width:100%;max-width:440px;max-height:94dvh;background:#fbf5e8;border:2px solid #b89b78;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.poster-img-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.poster-img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:4px;border:1px solid #c9b394}
+.poster-fallback{margin:0;padding:16px;font-size:15px;line-height:1.6;color:#4a3526;background:#f5ecd8;border:1px dashed #b89b78;border-radius:4px}
+.poster-actions{display:flex;gap:10px;flex-shrink:0}
+.poster-btn{flex:1;padding:12px 14px;border-radius:4px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;line-height:1.2}
+.poster-btn-close{background:#f5ecd8;color:#3d2b1f;border:1px solid #9d7b56}
+.poster-btn-close:hover{background:#efe2c6}
+.poster-btn-go{background:#7c3a2d;color:#fbf5e8;border:1px solid #5c281e}
+.poster-btn-go:hover{background:#632c22}
+.poster-btn:focus-visible{outline:3px solid #3d2b1f;outline-offset:2px}
+
+@media (max-width:600px){
+  .xmas-layout{flex-direction:column;gap:14px}
+  .xmas-poster-wrap{flex:none;width:100%}
+  ul[aria-label="메뉴 및 가격"] > li{flex-direction:column;align-items:stretch;gap:8px}
+  .menu-right{width:100%;margin-left:0;justify-content:space-between;align-items:center}
+  .menu-right > strong{display:block;font-size:16px}
+  .combo-pick-desc{white-space:normal;overflow:visible;text-overflow:clip}
+}
+</style>
+</head>
+<body>
+<div class="poster-modal" id="poster-modal" role="dialog" aria-modal="true" aria-label="크리스마스 한정 메뉴 포스터" hidden>
+  <div class="poster-dialog">
+    <div class="poster-img-wrap">
+      <img class="poster-img" id="poster-modal-img" src="./크리스마스.png" alt="일주일 베이커리 크리스마스 한정 휘낭시에 3구 박스 포스터">
+      <p class="poster-fallback" id="poster-modal-fallback" hidden>포스터 파일(크리스마스.png)을 찾지 못했습니다. 홈페이지.html과 같은 폴더에 있는지 확인해 주세요.</p>
+    </div>
+    <div class="poster-actions">
+      <button type="button" class="poster-btn poster-btn-close" id="poster-close-btn">닫기</button>
+      <button type="button" class="poster-btn poster-btn-go" id="poster-go-btn">한정 메뉴 보기</button>
+    </div>
+  </div>
+</div>
+
+<header id="top">
+  <span class="kicker">VINTAGE BAKERY</span>
+  <h1>일주일 베이커리</h1>
+  <p class="intro">편안하게 앉았다 가시오</p>
+  <p class="signature">대표 메뉴: 고구마 맛탕 휘낭시에 · 3,800원</p>
+  <a href="#menu">메뉴와 가격 보기</a>
+</header>
+<main>
+  <section id="menu" aria-labelledby="menu-title">
+    <h2 id="menu-title">전체 메뉴</h2>
+    <div class="today-pick" aria-label="오늘의 추천">
+      <span class="today-pick-label">오늘의 추천</span>
+      <p class="today-pick-menu">고구마 맛탕 휘낭시에 3,800원</p>
+      <p class="today-pick-desc">달달하고 바삭한 맛</p>
+    </div>
+    <div class="xmas-box" id="xmas-box" aria-label="크리스마스 한정">
+      <span class="xmas-label">크리스마스 한정</span>
+      <div class="xmas-layout">
+        <div class="xmas-poster-wrap">
+          <img class="xmas-poster" id="xmas-box-img" src="./크리스마스.png" alt="일주일 베이커리 크리스마스 한정 휘낭시에 3구 박스 포스터">
+        </div>
+        <div class="xmas-info">
+          <h3 class="xmas-title">휘낭시에 3구 박스</h3>
+          <p class="xmas-meta">1박스 13,500원 · 판매 기간 12.20 – 01.20</p>
+          <p class="xmas-desc">“고구마 맛탕 트리 휘낭시에 -바삭한 식감
+화이트 휘낭시에 - 부드러움 식감과 눈이 내린 휘낭시에
+스노우 휘낭시에 - 마쉬멜로우로 달달”</p>
+          <button type="button" class="reopen-btn" id="reopen-poster-btn">포스터 다시 보기</button>
+        </div>
+      </div>
+    </div>
+    <ul aria-label="메뉴 및 가격">
+      <li data-name="고구마 맛탕 휘낭시에" data-price="3800">
+        <span class="menu-name">고구마 맛탕 휘낭시에</span>
+        <span class="menu-right">
+          <strong>3,800원</strong>
+          <span class="qty-controls">
+            <button type="button" class="qty-btn minus" aria-label="고구마 맛탕 휘낭시에 빼기">−</button>
+            <span class="qty-count" data-qty>0</span>
+            <button type="button" class="qty-btn plus" aria-label="고구마 맛탕 휘낭시에 담기">+</button>
+          </span>
+        </span>
+      </li>
+      <li data-name="바스크 치즈 케이크" data-price="6500">
+        <span class="menu-name">바스크 치즈 케이크</span>
+        <span class="menu-right">
+          <strong>6,500원</strong>
+          <span class="qty-controls">
+            <button type="button" class="qty-btn minus" aria-label="바스크 치즈 케이크 빼기">−</button>
+            <span class="qty-count" data-qty>0</span>
+            <button type="button" class="qty-btn plus" aria-label="바스크 치즈 케이크 담기">+</button>
+          </span>
+        </span>
+      </li>
+      <li data-name="흑임자 라떼" data-price="4500">
+        <span class="menu-name">흑임자 라떼</span>
+        <span class="menu-right">
+          <strong>4,500원</strong>
+          <span class="qty-controls">
+            <button type="button" class="qty-btn minus" aria-label="흑임자 라떼 빼기">−</button>
+            <span class="qty-count" data-qty>0</span>
+            <button type="button" class="qty-btn plus" aria-label="흑임자 라떼 담기">+</button>
+          </span>
+        </span>
+      </li>
+      <li data-name="아메리카노" data-price="2000">
+        <span class="menu-name">아메리카노</span>
+        <span class="menu-right">
+          <strong>2,000원</strong>
+          <span class="qty-controls">
+            <button type="button" class="qty-btn minus" aria-label="아메리카노 빼기">−</button>
+            <span class="qty-count" data-qty>0</span>
+            <button type="button" class="qty-btn plus" aria-label="아메리카노 담기">+</button>
+          </span>
+        </span>
+      </li>
+    </ul>
+    <div class="cart-box" id="cart" aria-label="담은 메뉴">
+      <span class="cart-label">담은 메뉴</span>
+      <p class="cart-empty" id="cart-empty">아직 담은 메뉴가 없습니다.</p>
+      <ul class="cart-list" id="cart-list" hidden></ul>
+      <div class="cart-summary">
+        <span id="cart-count">총 0개</span>
+        <strong id="cart-total">0원</strong>
+      </div>
+    </div>
+    <div class="store-story" aria-label="가게 이야기">
+      <span class="store-story-label">가게 이야기</span>
+      <p class="store-story-quote">“매일 달달한 고구마를 가져와요”</p>
+    </div>
+    <div class="combo-pick" aria-label="메뉴추천">
+      <h3 class="combo-pick-title">메뉴추천</h3>
+      <p class="combo-pick-desc">“휘낭시에와 흑임자 라떼의 조합! 달달+고소”</p>
+    </div>
+    <a href="#top">맨 위로</a>
+  </section>
+</main>
+<script>
+(function(){
+  const menuItems = Array.from(document.querySelectorAll('ul[aria-label="메뉴 및 가격"] > li'));
+  const cartList = document.getElementById('cart-list');
+  const cartEmpty = document.getElementById('cart-empty');
+  const cartCount = document.getElementById('cart-count');
+  const cartTotal = document.getElementById('cart-total');
+
+  const state = menuItems.map((li) => ({
+    name: li.dataset.name,
+    price: Number(li.dataset.price),
+    qty: 0,
+    qtyEl: li.querySelector('[data-qty]'),
+    minusBtn: li.querySelector('.minus'),
+    plusBtn: li.querySelector('.plus')
+  }));
+
+  function formatWon(num){
+    return num.toLocaleString('ko-KR') + '원';
+  }
+
+  function renderCart(){
+    let totalQty = 0;
+    let totalPrice = 0;
+    cartList.innerHTML = '';
+
+    state.forEach((item) => {
+      item.qtyEl.textContent = String(item.qty);
+      if(item.qty > 0){
+        totalQty += item.qty;
+        const subtotal = item.price * item.qty;
+        totalPrice += subtotal;
+
+        const li = document.createElement('li');
+        li.className = 'cart-item';
+        li.innerHTML = '<span>' + item.name + ' × ' + item.qty + '</span><strong>' + formatWon(subtotal) + '</strong>';
+        cartList.appendChild(li);
+      }
+    });
+
+    const hasItems = totalQty > 0;
+    cartEmpty.hidden = hasItems;
+    cartList.hidden = !hasItems;
+    cartCount.textContent = '총 ' + totalQty + '개';
+    cartTotal.textContent = formatWon(totalPrice);
+  }
+
+  state.forEach((item) => {
+    item.plusBtn.addEventListener('click', () => {
+      item.qty += 1;
+      renderCart();
+    });
+    item.minusBtn.addEventListener('click', () => {
+      if(item.qty > 0){
+        item.qty -= 1;
+        renderCart();
+      }
+    });
+  });
+
+  renderCart();
+
+  /* 크리스마스 포스터 팝업 */
+  const modal = document.getElementById('poster-modal');
+  const modalImg = document.getElementById('poster-modal-img');
+  const modalFallback = document.getElementById('poster-modal-fallback');
+  const boxImg = document.getElementById('xmas-box-img');
+  const closeBtn = document.getElementById('poster-close-btn');
+  const goBtn = document.getElementById('poster-go-btn');
+  const reopenBtn = document.getElementById('reopen-poster-btn');
+  const xmasBox = document.getElementById('xmas-box');
+  let openerEl = null;
+
+  function showPosterFallback(){
+    modalImg.hidden = true;
+    modalFallback.hidden = false;
+  }
+
+  function showPosterImage(){
+    modalFallback.hidden = true;
+    modalImg.hidden = false;
+  }
+
+  modalImg.addEventListener('load', showPosterImage);
+  modalImg.addEventListener('error', showPosterFallback);
+
+  boxImg.addEventListener('error', () => {
+    boxImg.alt = '포스터 파일(크리스마스.png)을 찾지 못했습니다.';
+  });
+
+  function openPoster(triggerEl){
+    openerEl = triggerEl || null;
+    if(modalImg.complete && modalImg.naturalWidth === 0){
+      showPosterFallback();
+    }else{
+      showPosterImage();
+    }
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function closePoster(){
+    if(modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if(openerEl && typeof openerEl.focus === 'function'){
+      openerEl.focus();
+      openerEl = null;
+    }
+  }
+
+  closeBtn.addEventListener('click', closePoster);
+
+  goBtn.addEventListener('click', () => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    openerEl = null;
+    xmasBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  modal.addEventListener('click', (event) => {
+    if(event.target === modal){
+      closePoster();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if(event.key === 'Escape' && !modal.hidden){
+      closePoster();
+    }
+  });
+
+  reopenBtn.addEventListener('click', () => {
+    openPoster(reopenBtn);
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    openPoster(null);
+  });
+})();
+</script>
+</body>
+</html>
