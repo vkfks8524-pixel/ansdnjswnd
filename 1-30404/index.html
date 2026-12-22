@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>크루아상 가게</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Malgun Gothic", sans-serif;
+            background-color: #f8f5ef;
+            color: #292720;
+        }
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #eee8dc;
+        }
+
+        .shop-name {
+            font-size: 18px;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 8vw, 64px);
+            margin: 0 0 25px;
+            font-weight: 700;
+        }
+
+        .intro {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #625b50;
+            margin-bottom: 35px;
+        }
+
+        .menu-button {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: #453d32;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: background-color 0.2s;
+        }
+
+        .menu-button:hover {
+            background-color: #76634d;
+        }
+
+        #menu {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 90px 25px 100px;
+        }
+
+        #menu h2 {
+            text-align: center;
+            font-size: 32px;
+            margin: 0 0 15px;
+        }
+
+        .menu-subtitle {
+            text-align: center;
+            color: #8a8175;
+            font-size: 14px;
+            margin-bottom: 45px;
+        }
+
+        .menu-list {
+            border-top: 1px solid #d8d0c3;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 23px 5px;
+            border-bottom: 1px solid #d8d0c3;
+            font-size: 17px;
+        }
+
+        .menu-price {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            background-color: #eee8dc;
+            color: #766e62;
+            font-size: 13px;
+        }
+
+        /* 휴대폰처럼 화면이 좁을 때만 적용 */
+        @media (max-width: 480px) {
+            header {
+                padding: 30px 20px;
+            }
+
+            .intro {
+                font-size: 15px;
+            }
+
+            #menu {
+                padding: 70px 22px 80px;
+            }
+
+            #menu h2 {
+                font-size: 28px;
+            }
+
+            .menu-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 7px;
+                font-size: 15px;
+                padding: 18px 2px;
+            }
+
+            .menu-price {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="shop-name">BAKERY CAFE</div>
+        <h1>크루아상 가게</h1>
+        <p class="intro">
+            안녕하세요, 크루아상 가게입니다.<br>
+            메뉴를 둘러보고 원하는 메뉴를 만나보세요.
+        </p>
+        <a href="#menu" class="menu-button">메뉴 보기</a>
+    </header>
+
+    <main>
+        <section id="menu">
+            <h2>MENU</h2>
+            <p class="menu-subtitle">크루아상 가게 메뉴</p>
+
+            <div class="menu-list">
+                <div class="menu-item">
+                    <span>크루아상</span>
+                    <span class="menu-price">5,000원</span>
+                </div>
+
+                <div class="menu-item">
+                    <span>딸기 초코 크루아상</span>
+                    <span class="menu-price">6,500원</span>
+                </div>
+
+                <div class="menu-item">
+                    <span>아메리카노</span>
+                    <span class="menu-price">3,500원</span>
+                </div>
+
+                <div class="menu-item">
+                    <span>레몬에이드</span>
+                    <span class="menu-price">5,000원</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        크루아상 가게
+    </footer>
+
+</body>
+</html>
