@@ -1,0 +1,1005 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오후의 제과점</title>
+
+<style>
+@font-face {
+    font-family: Handwriting;
+    src: url("손글씨.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: CakeTitle;
+    src: url("제목.woff2") format("woff2");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f0e4;
+    color: #4a352c;
+}
+
+/* 상단 */
+header {
+    height: 85px;
+    background-color: #f7f0e4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 55px;
+}
+
+header h1 {
+    font-size: 27px;
+    font-family: CakeTitle, serif;
+    letter-spacing: 2px;
+}
+
+/* 담은 메뉴 버튼 */
+.cart-button {
+    border: 1px solid #a83b3d;
+    background: #a83b3d;
+    color: white;
+    padding: 12px 22px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-button:hover {
+    background: #74282c;
+}
+
+.cart-count {
+    display: inline-block;
+    margin-left: 6px;
+    font-weight: bold;
+}
+
+/* 첫 화면 */
+.hero {
+    min-height: calc(100vh - 85px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 6%;
+    gap: 35px;
+}
+
+.content {
+    flex: 1;
+}
+
+.strawberry {
+    font-family: Handwriting, cursive;
+    color: #d93640;
+    font-size: clamp(65px, 8vw, 125px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.content h2 {
+    font-family: CakeTitle, serif;
+    font-size: clamp(30px, 3.5vw, 52px);
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+.menu-name {
+    font-size: 21px;
+    margin-bottom: 35px;
+}
+
+.menu-button {
+    display: inline-block;
+    padding: 15px 38px;
+    background: #a83b3d;
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.menu-button:hover {
+    background: #74282c;
+}
+
+/* 첫 화면 사진 */
+.cake-photo {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.cake-photo img {
+    width: 100%;
+    max-width: 650px;
+    height: 75vh;
+    max-height: 700px;
+    min-height: 400px;
+    object-fit: cover;
+}
+
+/* 메뉴 가격표 */
+#menu {
+    min-height: 100vh;
+    padding: 90px 7%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#menu h2 {
+    font-family: CakeTitle, serif;
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 55px;
+    letter-spacing: 3px;
+}
+
+.menu-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* 왼쪽 메뉴 사진 */
+.menu-image {
+    flex: 1;
+}
+
+.menu-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.25s ease;
+}
+
+/* 오른쪽 메뉴 목록 */
+.menu-list {
+    flex: 1;
+    min-width: 0;
+}
+
+.menu-list ul {
+    list-style: none;
+}
+
+.menu-list li {
+    border-bottom: 1px solid #c9b9a5;
+}
+
+.menu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 24px 8px;
+    transition: 0.25s;
+}
+
+.menu-row:hover {
+    background: #eee4d5;
+}
+
+.menu-title {
+    flex: 1;
+    font-size: 20px;
+}
+
+.menu-price {
+    white-space: nowrap;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.add-button {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #a83b3d;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.2s;
+}
+
+.add-button:hover {
+    background: #74282c;
+    transform: scale(1.1);
+}
+
+/* 장바구니 배경 */
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.cart-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 장바구니 패널 */
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 420px;
+    max-width: 90%;
+    height: 100vh;
+    background: #fffaf1;
+    z-index: 1001;
+    padding: 30px;
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-panel.open {
+    transform: translateX(0);
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #c9b9a5;
+}
+
+.cart-header h2 {
+    font-family: CakeTitle, serif;
+    font-size: 28px;
+}
+
+.close-button {
+    border: none;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #4a352c;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 70px 10px;
+    color: #958477;
+    line-height: 2;
+}
+
+.cart-item {
+    padding: 18px 0;
+    border-bottom: 1px solid #e0d5c6;
+}
+
+.cart-item-name {
+    font-size: 17px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.cart-item-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-item-price {
+    font-size: 15px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-control button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #a83b3d;
+    background: transparent;
+    color: #a83b3d;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.quantity-control button:hover {
+    background: #a83b3d;
+    color: white;
+}
+
+.quantity {
+    font-weight: bold;
+    min-width: 15px;
+    text-align: center;
+}
+
+.cart-footer {
+    border-top: 1px solid #c9b9a5;
+    padding-top: 22px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.total-price {
+    color: #a83b3d;
+    font-size: 25px;
+}
+
+.cart-notice {
+    text-align: center;
+    font-size: 13px;
+    color: #958477;
+    margin-top: 15px;
+}
+
+/* =================================
+   휴대폰 전용 디자인
+   컴퓨터 화면에는 적용되지 않음
+================================= */
+@media (max-width: 700px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    /* 상단 */
+    header {
+        height: 68px;
+        padding: 0 16px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .cart-button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    /* 첫 화면: 사진 → 이름 → 가격 → 버튼 */
+    .hero {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 20px 18px 45px;
+    }
+
+    .cake-photo {
+        order: 1;
+        width: 100%;
+    }
+
+    .cake-photo img {
+        width: 100%;
+        height: 42vh;
+        min-height: 250px;
+        max-height: 380px;
+        object-fit: cover;
+    }
+
+    .content {
+        order: 2;
+        width: 100%;
+        text-align: left;
+        padding-top: 22px;
+    }
+
+    .strawberry {
+        display: none;
+    }
+
+    .content h2 {
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .menu-name {
+        font-size: 19px;
+        margin-bottom: 20px;
+    }
+
+    .menu-button {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    /* 메뉴 가격표 */
+    #menu {
+        min-height: auto;
+        padding: 55px 16px 70px;
+    }
+
+    #menu h2 {
+        font-size: 36px;
+        margin-bottom: 28px;
+    }
+
+    .menu-container {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        width: 100%;
+    }
+
+    /* 모바일에서는 큰 왼쪽 사진 대신
+       각 메뉴 옆에 작은 사진 표시 */
+    .menu-image {
+        display: none;
+    }
+
+    .menu-list {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .menu-list ul {
+        width: 100%;
+    }
+
+    .menu-list li {
+        width: 100%;
+    }
+
+    .menu-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 0;
+        min-width: 0;
+    }
+
+    /* 메뉴별 작은 사진 */
+    .menu-thumb {
+        width: 58px;
+        height: 58px;
+        object-fit: cover;
+        border-radius: 5px;
+        flex-shrink: 0;
+    }
+
+    .menu-title {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+        line-height: 1.4;
+        word-break: keep-all;
+    }
+
+    .menu-price {
+        font-size: 13px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .add-button {
+        width: 32px;
+        height: 32px;
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    /* 장바구니 */
+    .cart-panel {
+        width: 360px;
+        max-width: 88%;
+        padding: 20px;
+    }
+
+    .cart-header h2 {
+        font-size: 24px;
+    }
+
+    .cart-item-name {
+        font-size: 15px;
+    }
+
+    .total-row {
+        font-size: 18px;
+    }
+
+    .total-price {
+        font-size: 22px;
+    }
+}
+
+/* 작은 휴대폰 */
+@media (max-width: 380px) {
+
+    header h1 {
+        font-size: 18px;
+    }
+
+    .menu-thumb {
+        width: 48px;
+        height: 48px;
+    }
+
+    .menu-title {
+        font-size: 12px;
+    }
+
+    .menu-price {
+        font-size: 12px;
+    }
+
+    .add-button {
+        width: 29px;
+        height: 29px;
+    }
+
+    .menu-row {
+        gap: 6px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 상단 -->
+<header>
+
+    <h1>오후의 제과점</h1>
+
+    <button class="cart-button" onclick="toggleCart(true)">
+        담은 메뉴
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+</header>
+
+
+<!-- 첫 화면 -->
+<section class="hero">
+
+    <div class="content">
+
+        <div class="strawberry">
+            Strawberry
+        </div>
+
+        <h2>Strawberry macha cake</h2>
+
+        <p class="menu-name">
+            딸기 말차 케이크 8,000원
+        </p>
+
+        <a href="#menu" class="menu-button">
+            메뉴 보기
+        </a>
+
+    </div>
+
+    <div class="cake-photo">
+
+        <img
+            src="딸기와 생크림이 들어간 말차 케이크.jpg"
+            alt="딸기 말차 케이크"
+        >
+
+    </div>
+
+</section>
+
+
+<!-- 메뉴 가격표 -->
+<section id="menu">
+
+    <h2>MENU</h2>
+
+    <div class="menu-container">
+
+        <!-- 컴퓨터 화면용 큰 사진 -->
+        <div class="menu-image">
+
+            <img
+                id="menuPhoto"
+                src="딸기와 생크림이 들어간 말차 케이크.jpg"
+                alt="메뉴 사진"
+            >
+
+        </div>
+
+        <!-- 메뉴 목록 -->
+        <div class="menu-list">
+
+            <ul>
+
+                <li>
+                    <div class="menu-row"
+                         onmouseover="changePhoto(0)">
+
+                        <img class="menu-thumb"
+                             src="딸기와 생크림이 들어간 말차 케이크.jpg"
+                             alt="딸기 말차 케이크">
+
+                        <span class="menu-title">
+                            딸기 말차 케이크
+                        </span>
+
+                        <span class="menu-price">
+                            8,000원
+                        </span>
+
+                        <button class="add-button"
+                                onclick="addItem(0)"
+                                aria-label="딸기 말차 케이크 담기">
+                            +
+                        </button>
+
+                    </div>
+                </li>
+
+                <li>
+                    <div class="menu-row"
+                         onmouseover="changePhoto(1)">
+
+                        <img class="menu-thumb"
+                             src="Gemini_Generated_Image (1).png"
+                             alt="오렌지 머핀">
+
+                        <span class="menu-title">
+                            오렌지 머핀
+                        </span>
+
+                        <span class="menu-price">
+                            4,000원
+                        </span>
+
+                        <button class="add-button"
+                                onclick="addItem(1)"
+                                aria-label="오렌지 머핀 담기">
+                            +
+                        </button>
+
+                    </div>
+                </li>
+
+                <li>
+                    <div class="menu-row"
+                         onmouseover="changePhoto(2)">
+
+                        <img class="menu-thumb"
+                             src="Gemini_Generated_Image (2).png"
+                             alt="카폐 모카">
+
+                        <span class="menu-title">
+                            카폐 모카
+                        </span>
+
+                        <span class="menu-price">
+                            4,800원
+                        </span>
+
+                        <button class="add-button"
+                                onclick="addItem(2)"
+                                aria-label="카폐 모카 담기">
+                            +
+                        </button>
+
+                    </div>
+                </li>
+
+                <li>
+                    <div class="menu-row"
+                         onmouseover="changePhoto(3)">
+
+                        <img class="menu-thumb"
+                             src="Gemini_Generated_Image (3).png"
+                             alt="청포도 에이드">
+
+                        <span class="menu-title">
+                            청포도 에이드
+                        </span>
+
+                        <span class="menu-price">
+                            4,800원
+                        </span>
+
+                        <button class="add-button"
+                                onclick="addItem(3)"
+                                aria-label="청포도 에이드 담기">
+                            +
+                        </button>
+
+                    </div>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 장바구니 배경 -->
+<div class="cart-overlay"
+     id="cartOverlay"
+     onclick="toggleCart(false)">
+</div>
+
+
+<!-- 오른쪽 장바구니 -->
+<aside class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+
+        <h2>담은 메뉴</h2>
+
+        <button class="close-button"
+                onclick="toggleCart(false)"
+                aria-label="장바구니 닫기">
+            ×
+        </button>
+
+    </div>
+
+    <div class="cart-items" id="cartItems">
+
+        <div class="empty-cart">
+            아직 담은 메뉴가 없습니다.<br>
+            메뉴에서 + 버튼을 눌러 주세요.
+        </div>
+
+    </div>
+
+    <div class="cart-footer">
+
+        <div class="total-row">
+
+            <span>총 합계</span>
+
+            <span class="total-price" id="totalPrice">
+                0원
+            </span>
+
+        </div>
+
+        <p class="cart-notice">
+            결제 없이 메뉴와 합계만 확인할 수 있습니다.
+        </p>
+
+    </div>
+
+</aside>
+
+
+<script>
+
+/* 메뉴 정보 */
+const menus = [
+    {
+        name: "딸기 말차 케이크",
+        price: 8000,
+        image: "딸기와 생크림이 들어간 말차 케이크.jpg"
+    },
+    {
+        name: "오렌지 머핀",
+        price: 4000,
+        image: "Gemini_Generated_Image (1).png"
+    },
+    {
+        name: "카폐 모카",
+        price: 4800,
+        image: "Gemini_Generated_Image (2).png"
+    },
+    {
+        name: "청포도 에이드",
+        price: 4800,
+        image: "Gemini_Generated_Image (3).png"
+    }
+];
+
+
+/* 장바구니 */
+let cart = {};
+
+
+/* 가격 표시 */
+function formatPrice(price) {
+    return price.toLocaleString("ko-KR") + "원";
+}
+
+
+/* 컴퓨터 화면 왼쪽 사진 변경 */
+function changePhoto(index) {
+
+    const photo = document.getElementById("menuPhoto");
+
+    if (!photo) return;
+
+    photo.style.opacity = "0";
+
+    setTimeout(function() {
+
+        photo.src = menus[index].image;
+        photo.alt = menus[index].name;
+        photo.style.opacity = "1";
+
+    }, 150);
+
+}
+
+
+/* 메뉴 담기 */
+function addItem(index) {
+
+    if (cart[index]) {
+        cart[index]++;
+    } else {
+        cart[index] = 1;
+    }
+
+    updateCart();
+
+}
+
+
+/* 수량 변경 */
+function changeQuantity(index, amount) {
+
+    if (!cart[index]) return;
+
+    cart[index] += amount;
+
+    if (cart[index] <= 0) {
+        delete cart[index];
+    }
+
+    updateCart();
+
+}
+
+
+/* 장바구니 업데이트 */
+function updateCart() {
+
+    const cartItems = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const totalPrice = document.getElementById("totalPrice");
+
+    let total = 0;
+    let count = 0;
+    let html = "";
+
+    menus.forEach(function(menu, index) {
+
+        const quantity = cart[index] || 0;
+
+        if (quantity > 0) {
+
+            const itemTotal = menu.price * quantity;
+
+            total += itemTotal;
+            count += quantity;
+
+            html += `
+                <div class="cart-item">
+
+                    <div class="cart-item-name">
+                        ${menu.name}
+                    </div>
+
+                    <div class="cart-item-bottom">
+
+                        <span class="cart-item-price">
+                            ${formatPrice(itemTotal)}
+                        </span>
+
+                        <div class="quantity-control">
+
+                            <button
+                                onclick="changeQuantity(${index}, -1)">
+                                −
+                            </button>
+
+                            <span class="quantity">
+                                ${quantity}
+                            </span>
+
+                            <button
+                                onclick="changeQuantity(${index}, 1)">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+
+        }
+
+    });
+
+    if (count === 0) {
+
+        html = `
+            <div class="empty-cart">
+                아직 담은 메뉴가 없습니다.<br>
+                메뉴에서 + 버튼을 눌러 주세요.
+            </div>
+        `;
+
+    }
+
+    cartItems.innerHTML = html;
+    cartCount.textContent = count;
+    totalPrice.textContent = formatPrice(total);
+
+}
+
+
+/* 장바구니 열기 / 닫기 */
+function toggleCart(open) {
+
+    const panel = document.getElementById("cartPanel");
+    const overlay = document.getElementById("cartOverlay");
+
+    panel.classList.toggle("open", open);
+    overlay.classList.toggle("open", open);
+
+}
+
+
+/* 초기화 */
+updateCart();
+
+</script>
+
+</body>
+</html>
