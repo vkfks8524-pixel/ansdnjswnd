@@ -1,0 +1,985 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초코나라 | BAKERY & CAFE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Noto Serif KR", "Batang", serif;
+            background: #e9e1d6;
+            color: #3b2028;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* 첫 화면 */
+        .hero {
+            position: relative;
+            min-height: 650px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            background: #32131e;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("choco-background.png");
+            background-size: cover;
+            background-position: center;
+            filter: blur(2px);
+            opacity: 0.55;
+            transform: scale(1.03);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: #eee5d8;
+            padding: 30px;
+        }
+
+        .hero-content h1 {
+            font-size: 75px;
+            letter-spacing: 8px;
+            margin: 0 0 15px;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            letter-spacing: 7px;
+            color: #b9a078;
+            margin-bottom: 30px;
+        }
+
+        .hero-description {
+            font-size: 19px;
+            margin-bottom: 35px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 15px 35px;
+            border: 1px solid #b9a078;
+            color: #c7b18b;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #b9a078;
+            color: #32131e;
+        }
+
+        /* 공통 섹션 */
+        section {
+            padding: 90px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading .english {
+            color: #99815f;
+            letter-spacing: 5px;
+            font-size: 13px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: #75645a;
+        }
+
+        /* 오늘의 추천 */
+        .today-section {
+            background: #eee7dc;
+            text-align: center;
+        }
+
+        .today-card {
+            max-width: 850px;
+            margin: auto;
+            padding: 35px;
+            border: 1px solid #b9a078;
+            background: #e9e1d6;
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .today-image-box {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .today-image-box img {
+            display: block;
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .today-info {
+            flex: 1;
+            text-align: center;
+        }
+
+        .today-info h3 {
+            font-size: 27px;
+            margin: 15px 0;
+        }
+
+        .today-price {
+            font-size: 22px;
+            color: #94784e;
+            font-weight: bold;
+        }
+
+        .today-description {
+            line-height: 1.9;
+            color: #75645a;
+        }
+
+        /* 메뉴 섹션 */
+        .menu-section {
+            background: #e5dbcf;
+        }
+
+        /* 크리스마스 한정 메뉴 */
+        .christmas-section {
+            max-width: 1050px;
+            margin: 0 auto 65px;
+            padding: 35px;
+            border: 1px solid #b9a078;
+            background: #eee7dc;
+            text-align: center;
+        }
+
+        .christmas-label {
+            color: #94784e;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .christmas-section h3 {
+            font-size: 30px;
+            margin: 10px 0 25px;
+        }
+
+        .christmas-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+        }
+
+        .christmas-poster {
+            display: block;
+            width: 45%;
+            max-width: 420px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .christmas-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .christmas-info h4 {
+            font-size: 25px;
+            margin: 0 0 15px;
+        }
+
+        .christmas-price {
+            color: #94784e;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .christmas-period {
+            color: #94784e;
+            font-size: 14px;
+            margin: 12px 0 20px;
+        }
+
+        .christmas-description {
+            line-height: 2;
+            color: #75645a;
+            word-break: keep-all;
+        }
+
+        /* 메뉴판과 메뉴 목록 */
+        .menu-container {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .menu-photo-box,
+        .menu-board,
+        .cart-box {
+            background: #eee7dc;
+            border: 1px solid #b9a078;
+            padding: 25px;
+        }
+
+        .menu-photo-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .menu-photo-box img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .menu-board h3,
+        .cart-box h3 {
+            text-align: center;
+            font-size: 24px;
+            margin: 0 0 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #b9a078;
+        }
+
+        .menu-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #d8cbb9;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .limited-badge {
+            display: inline-block;
+            margin-left: 7px;
+            padding: 3px 8px;
+            border: 1px solid #94784e;
+            color: #94784e;
+            font-size: 11px;
+            font-weight: normal;
+            letter-spacing: 1px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .menu-item-price {
+            color: #94784e;
+            font-size: 15px;
+        }
+
+        .menu-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .menu-controls button {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #b9a078;
+            background: transparent;
+            color: #3b2028;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .menu-controls button:hover {
+            background: #3b2028;
+            color: #eee7dc;
+        }
+
+        /* 담은 메뉴 */
+        .cart-box {
+            min-height: 300px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: #968477;
+            padding: 30px 0;
+            font-size: 14px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            padding: 12px 0;
+            border-bottom: 1px solid #d8cbb9;
+            font-size: 14px;
+        }
+
+        .cart-item-name {
+            grid-column: 1 / 3;
+        }
+
+        .cart-item-count {
+            color: #75645a;
+        }
+
+        .cart-item-price {
+            text-align: right;
+            color: #94784e;
+        }
+
+        .cart-item-limited {
+            display: inline-block;
+            margin-left: 5px;
+            padding: 2px 6px;
+            border: 1px solid #94784e;
+            color: #94784e;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .cart-summary {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #b9a078;
+        }
+
+        .cart-summary div {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+        }
+
+        .total-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #94784e;
+        }
+
+        /* 가게 이야기 */
+        .story-section {
+            background: #32131e;
+            color: #eee5d8;
+            text-align: center;
+        }
+
+        .story-section .section-heading .english {
+            color: #b9a078;
+        }
+
+        .story-section p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 2.2;
+            font-size: 17px;
+            color: #d4c5b6;
+            word-break: keep-all;
+        }
+
+        /* 추천 조합 */
+        .recommend-section {
+            background: #eee7dc;
+        }
+
+        .recommend-box {
+            max-width: 1050px;
+            min-height: 300px;
+            margin: auto;
+            padding: 35px;
+            border: 1px solid #b9a078;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            background: #e9e1d6;
+        }
+
+        .recommend-text {
+            flex: 1;
+            text-align: center;
+        }
+
+        .recommend-text h3 {
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .recommend-text p {
+            line-height: 2;
+            color: #75645a;
+            word-break: keep-all;
+        }
+
+        .recommend-images {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .recommend-images img {
+            width: 48%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        /* 푸터 */
+        footer {
+            padding: 35px 20px;
+            text-align: center;
+            background: #251018;
+            color: #b9a078;
+            letter-spacing: 5px;
+            font-size: 13px;
+        }
+
+        /* 크리스마스 팝업 */
+        .popup-overlay {
+            display: flex;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 10, 13, 0.82);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 9999;
+        }
+
+        .popup-box {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #32131e;
+            border: 1px solid #b9a078;
+            padding: 30px;
+            text-align: center;
+            color: #eee5d8;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 8px;
+            right: 13px;
+            border: none;
+            background: none;
+            color: #b9a078;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .popup-label {
+            color: #b9a078;
+            letter-spacing: 4px;
+            font-size: 13px;
+            margin: 0 0 18px;
+        }
+
+        .popup-poster {
+            display: block;
+            width: 100%;
+            max-height: 350px;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto 20px;
+        }
+
+        .popup-box h2 {
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        .popup-price {
+            color: #b9a078;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        .popup-period {
+            color: #b9a078;
+            font-size: 14px;
+        }
+
+        .popup-description {
+            font-size: 14px;
+            line-height: 1.8;
+            word-break: keep-all;
+        }
+
+        .popup-button {
+            margin-top: 15px;
+            padding: 12px 35px;
+            border: 1px solid #b9a078;
+            background: #b9a078;
+            color: #32131e;
+            cursor: pointer;
+        }
+
+        .popup-button:hover {
+            background: transparent;
+            color: #b9a078;
+        }
+
+        /* 모바일 화면 */
+        @media (max-width: 900px) {
+            .menu-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .menu-photo-box {
+                grid-column: 1 / 3;
+            }
+
+            .menu-photo-box img {
+                max-width: 500px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            section {
+                padding: 65px 5%;
+            }
+
+            .hero {
+                min-height: 550px;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+                letter-spacing: 4px;
+            }
+
+            .hero-subtitle {
+                letter-spacing: 4px;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+
+            .today-card {
+                flex-direction: column;
+                padding: 25px 18px;
+            }
+
+            .today-image-box {
+                width: 100%;
+            }
+
+            .today-image-box img {
+                height: 220px;
+            }
+
+            .christmas-section {
+                padding: 25px 18px;
+            }
+
+            .christmas-content {
+                flex-direction: column;
+            }
+
+            .christmas-poster {
+                width: 100%;
+                max-width: 420px;
+            }
+
+            .christmas-info {
+                text-align: center;
+            }
+
+            .christmas-info h4 {
+                font-size: 22px;
+            }
+
+            .menu-container {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-photo-box {
+                grid-column: auto;
+            }
+
+            .recommend-box {
+                flex-direction: column;
+                padding: 25px 18px;
+            }
+
+            .recommend-images {
+                width: 100%;
+            }
+
+            .recommend-images img {
+                height: 160px;
+            }
+
+            .popup-box {
+                padding: 25px 20px;
+            }
+
+            .popup-poster {
+                max-height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 첫 화면 -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>초코나라</h1>
+            <div class="hero-subtitle">BAKERY &amp; CAFE</div>
+            <p class="hero-description">깊은 초코에 빠져보세요</p>
+            <a href="#menu" class="hero-button">메뉴와 가격 보기</a>
+        </div>
+    </header>
+
+    <!-- 오늘의 추천 -->
+    <section class="today-section">
+        <div class="section-heading">
+            <div class="english">TODAY'S PICK</div>
+            <h2>오늘의 추천</h2>
+        </div>
+
+        <div class="today-card">
+            <div class="today-image-box">
+                <img src="banana-cake.png" alt="바나나 마틸다 케이크">
+            </div>
+
+            <div class="today-info">
+                <h3>바나나 마틸다 케이크 (조각)</h3>
+                <p class="today-price">8,000원</p>
+                <p class="today-description">
+                    하고 꾸덕한 초콜릿 속에 부드럽고 향긋한 생바나나가 콕콕 박힌 맛
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 추천 조합: 오늘의 추천 바로 아래로 이동 -->
+    <section class="recommend-section">
+        <div class="section-heading">
+            <div class="english">SPECIAL COMBINATION</div>
+            <h2>추천 조합</h2>
+        </div>
+
+        <div class="recommend-box">
+            <div class="recommend-text">
+                <h3>추천 조합</h3>
+                <p>
+                    바나나 마틸다 케이크와 크림초코라떼를
+                    같이 드시면 더욱 맛있습니다
+                </p>
+            </div>
+
+            <div class="recommend-images">
+                <img src="banana-cake.png" alt="바나나 마틸다 케이크">
+                <img src="cream-choco-latte.png" alt="크림초코라떼">
+            </div>
+        </div>
+    </section>
+
+    <!-- 메뉴 -->
+    <section class="menu-section" id="menu">
+        <div class="section-heading">
+            <div class="english">OUR MENU</div>
+            <h2>메뉴와 가격</h2>
+        </div>
+
+        <!-- 크리스마스 한정 메뉴 -->
+        <div class="christmas-section">
+            <div class="christmas-label">CHRISTMAS LIMITED</div>
+            <h3>크리스마스 한정 메뉴</h3>
+
+            <div class="christmas-content">
+                <img
+                    src="크리스마스.png"
+                    alt="크리스마스 한정 메뉴 포스터"
+                    class="christmas-poster"
+                >
+
+                <div class="christmas-info">
+                    <h4>바나나 통나무 롤케이크</h4>
+                    <p class="christmas-price">1개 12,500원</p>
+                    <p class="christmas-period">판매 기간 12.18 – 12.25</p>
+                    <p class="christmas-description">
+                        촉촉한 초코 시트와 생바나나를 말아 진한 초코 가나슈로 감싼,
+                        달콤하고 특별한 크리스마스 한정 통나무 롤케이크입니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 메뉴판, 메뉴 목록, 담은 메뉴 -->
+        <div class="menu-container">
+
+            <div class="menu-photo-box">
+                <img src="menu-board.png" alt="초코나라 메뉴판">
+            </div>
+
+            <div class="menu-board">
+                <h3>MENU</h3>
+
+                <div class="menu-item">
+                    <div class="menu-item-name">바나나 마틸다 케이크 (조각)</div>
+                    <div class="menu-item-price">8,000원</div>
+                    <div class="menu-controls">
+                        <button onclick="changeQuantity(0, -1)">−</button>
+                        <span class="quantity" id="qty-0">0</span>
+                        <button onclick="changeQuantity(0, 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-name">크런치 마들렌</div>
+                    <div class="menu-item-price">3,500원</div>
+                    <div class="menu-controls">
+                        <button onclick="changeQuantity(1, -1)">−</button>
+                        <span class="quantity" id="qty-1">0</span>
+                        <button onclick="changeQuantity(1, 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-name">크림초코라떼</div>
+                    <div class="menu-item-price">4,000원</div>
+                    <div class="menu-controls">
+                        <button onclick="changeQuantity(2, -1)">−</button>
+                        <span class="quantity" id="qty-2">0</span>
+                        <button onclick="changeQuantity(2, 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-name">청포도에이드</div>
+                    <div class="menu-item-price">5,000원</div>
+                    <div class="menu-controls">
+                        <button onclick="changeQuantity(3, -1)">−</button>
+                        <span class="quantity" id="qty-3">0</span>
+                        <button onclick="changeQuantity(3, 1)">+</button>
+                    </div>
+                </div>
+
+                <!-- 크리스마스 한정 메뉴 -->
+                <div class="menu-item">
+                    <div class="menu-item-name">
+                        바나나 통나무 롤케이크
+                        <span class="limited-badge">한정판</span>
+                    </div>
+                    <div class="menu-item-price">12,500원</div>
+                    <div class="menu-controls">
+                        <button onclick="changeQuantity(4, -1)">−</button>
+                        <span class="quantity" id="qty-4">0</span>
+                        <button onclick="changeQuantity(4, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-box">
+                <h3>담은 메뉴</h3>
+
+                <div id="cart-content">
+                    <p class="cart-empty">아직 담은 메뉴가 없습니다.</p>
+                </div>
+
+                <div class="cart-summary">
+                    <div>
+                        <span>총 수량</span>
+                        <strong id="total-count">0개</strong>
+                    </div>
+
+                    <div>
+                        <span>합계</span>
+                        <strong class="total-price" id="total-price">0원</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 가게 이야기 -->
+    <section class="story-section">
+        <div class="section-heading">
+            <div class="english">OUR STORY</div>
+            <h2>가게 이야기</h2>
+        </div>
+
+        <p>
+            엄선한 프리미엄 초콜릿으로 매일 깊고 진한 달콤함을 굽는
+            초콜릿 디저트
+        </p>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        CHOCONARA BAKERY CAFE
+    </footer>
+
+    <!-- 크리스마스 팝업 -->
+    <div id="christmas-popup" class="popup-overlay">
+        <div class="popup-box">
+
+            <button
+                class="popup-close"
+                onclick="closeChristmasPopup()"
+                aria-label="팝업 닫기"
+            >×</button>
+
+            <p class="popup-label">CHRISTMAS LIMITED</p>
+
+            <img
+                src="크리스마스.png"
+                alt="크리스마스 한정 메뉴 포스터"
+                class="popup-poster"
+            >
+
+            <h2>바나나 통나무 롤케이크</h2>
+
+            <p class="popup-price">1개 12,500원</p>
+
+            <p class="popup-period">판매 기간 12.18 – 12.25</p>
+
+            <p class="popup-description">
+                촉촉한 초코 시트와 생바나나를 말아 진한 초코 가나슈로 감싼,
+                달콤하고 특별한 크리스마스 한정 통나무 롤케이크입니다.
+            </p>
+
+            <button
+                class="popup-button"
+                onclick="closeChristmasPopup()"
+            >확인</button>
+
+        </div>
+    </div>
+
+    <script>
+        // 메뉴 정보
+        const menus = [
+            { name: "바나나 마틸다 케이크 (조각)", price: 8000 },
+            { name: "크런치 마들렌", price: 3500 },
+            { name: "크림초코라떼", price: 4000 },
+            { name: "청포도에이드", price: 5000 },
+            { name: "바나나 통나무 롤케이크", price: 12500, limited: true }
+        ];
+
+        // 메뉴 수량
+        const quantities = [0, 0, 0, 0, 0];
+
+        // 수량 변경
+        function changeQuantity(index, amount) {
+            quantities[index] += amount;
+
+            if (quantities[index] < 0) {
+                quantities[index] = 0;
+            }
+
+            updateCart();
+        }
+
+        // 담은 메뉴 업데이트
+        function updateCart() {
+            const cartContent = document.getElementById("cart-content");
+
+            let totalCount = 0;
+            let totalPrice = 0;
+            let cartHTML = "";
+
+            menus.forEach((menu, index) => {
+                const quantity = quantities[index];
+
+                document.getElementById("qty-" + index).textContent = quantity;
+
+                if (quantity > 0) {
+                    const itemTotal = menu.price * quantity;
+
+                    totalCount += quantity;
+                    totalPrice += itemTotal;
+
+                    const limitedLabel = menu.limited
+                        ? '<span class="cart-item-limited">한정판</span>'
+                        : '';
+
+                    cartHTML += `
+                        <div class="cart-item">
+                            <span class="cart-item-name">
+                                ${menu.name} ${limitedLabel}
+                            </span>
+                            <span class="cart-item-count">${quantity}개</span>
+                            <span class="cart-item-price">
+                                ${itemTotal.toLocaleString("ko-KR")}원
+                            </span>
+                        </div>
+                    `;
+                }
+            });
+
+            if (totalCount === 0) {
+                cartContent.innerHTML =
+                    '<p class="cart-empty">아직 담은 메뉴가 없습니다.</p>';
+            } else {
+                cartContent.innerHTML =
+                    '<div class="cart-list">' + cartHTML + '</div>';
+            }
+
+            document.getElementById("total-count").textContent =
+                totalCount + "개";
+
+            document.getElementById("total-price").textContent =
+                totalPrice.toLocaleString("ko-KR") + "원";
+        }
+
+        // 크리스마스 팝업 닫기
+        function closeChristmasPopup() {
+            document.getElementById("christmas-popup").style.display = "none";
+        }
+
+        // 팝업 바깥 영역 클릭 시 닫기
+        document.getElementById("christmas-popup").addEventListener(
+            "click",
+            function(event) {
+                if (event.target === this) {
+                    closeChristmasPopup();
+                }
+            }
+        );
+    </script>
+
+</body>
+</html>
